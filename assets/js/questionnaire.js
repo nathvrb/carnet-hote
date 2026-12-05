@@ -1059,7 +1059,7 @@
       if (nbEnvois === null) return;
       var body = new URLSearchParams();
       body.set("_subject", "Questionnaire · " + (val("logement") || val("nom")));
-      body.set("email", val("email")); body.set("nom", val("nom")); body.set("logement", val("logement")); body.set("formule", formule()); body.set("Référence de paiement (acompte)", acces() || "NON RÉGLÉ : devis personnalisé, envoyer le lien de paiement exact");
+      body.set("email", val("email")); body.set("nom", val("nom")); body.set("logement", val("logement")); body.set("formule", formule()); (function () { var d = infoDevis(), TF = (window.CDH_TARIFS && window.CDH_TARIFS.forfaits) || {}; if (d.forfait) body.set("Forfait choisi", (TF[d.forfait] ? TF[d.forfait].nom : d.forfait) + (d.facturation === "annuel" ? " · facturation annuelle" : " · mensuel")); })(); body.set("Référence de paiement (acompte)", acces() || "NON RÉGLÉ : devis personnalisé, envoyer le lien de paiement exact");
       lire().forEach(function (b) { body.set(b.titre, b.lignes.join("\n")); });
       var okPh = photos.filter(function (p) { return p.ok && p.nom; }), logo = fichiers.filter(function (f) { return f.ok && f.kind === "logo"; });
       var autres = fichiers.filter(function (f) { return f.ok && f.kind !== "logo"; }), ko = fichiers.filter(function (f) { return f.echec; });

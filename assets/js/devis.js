@@ -428,7 +428,7 @@
           '<span class="suite">En attendant, vous pouvez déjà décrire votre logement : le questionnaire prend environ 30 minutes et vos réponses se sauvegardent. L\'acompte se règle à la toute fin, au moment de l\'envoyer.</span>' +
           '<a class="btn sapin small" href="questionnaire.html">Remplir mon questionnaire maintenant</a>';
         /* Les informations déjà données sont reprises dans le questionnaire (stockées sur l'appareil, pas dans l'adresse) */
-        try { var st0 = lastState, Pk = C.paiement || {}, fk = T.formules[st0.formule]; localStorage.setItem("cdh:q:devis", JSON.stringify({ formule: st0.formule, simple: !!(fk && Pk.acompteConfort && Math.abs(lastQuote.acompte - fk.prix * T.acompte) < 0.005), acompte: lastQuote.acompte })); } catch (e) {}
+        try { var st0 = lastState, Pk = C.paiement || {}, fk = T.formules[st0.formule]; localStorage.setItem("cdh:q:devis", JSON.stringify({ formule: st0.formule, forfait: st0.forfait, facturation: st0.facturation, simple: !!(fk && Pk.acompteConfort && Math.abs(lastQuote.acompte - fk.prix * T.acompte) < 0.005), acompte: lastQuote.acompte })); } catch (e) {}
         try { var st = state(); localStorage.setItem("cdh:questionnaire:prefill", JSON.stringify({ nom: nom.value.trim(), email: mv, tel: document.getElementById("r-tel").value.trim(), logement: document.getElementById("r-lieu").value.trim(), formule: st.formule, type: st.type, couleur: st.couleur, couleurPerso: st.couleurPerso, nomMaquette: st.nomMaquette })); } catch (e) {}
       } else {
         status.className = "form-status info";
