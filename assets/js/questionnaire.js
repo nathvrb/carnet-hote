@@ -1019,7 +1019,7 @@
       if (nbEnvois === null) return;
       var body = new URLSearchParams();
       body.set("_subject", "Questionnaire · " + (val("logement") || val("nom")));
-      body.set("email", val("email")); body.set("nom", val("nom")); body.set("logement", val("logement")); body.set("formule", formule());
+      body.set("email", val("email")); body.set("nom", val("nom")); body.set("logement", val("logement")); body.set("formule", formule()); body.set("Référence de paiement (acompte)", accesRef || "non renseignée");
       lire().forEach(function (b) { body.set(b.titre, b.lignes.join("\n")); });
       var okPh = photos.filter(function (p) { return p.ok && p.nom; }), logo = fichiers.filter(function (f) { return f.ok && f.kind === "logo"; });
       var autres = fichiers.filter(function (f) { return f.ok && f.kind !== "logo"; }), ko = fichiers.filter(function (f) { return f.echec; });
@@ -1065,6 +1065,33 @@
   /* ---------- démarrage ---------- */
   document.querySelectorAll("[data-brand]").forEach(function (el) { el.textContent = C.marque || el.textContent; });
   document.querySelectorAll("[data-mail]").forEach(function (a) { a.href = "mailto:" + (C.email || "") + "?subject=" + encodeURIComponent("Questionnaire"); a.textContent = C.email || a.textContent; });
+  /* Accès au questionnaire : seulement après le règlement de l'acompte.
+     Stripe renvoie ici après le paiement (?cs=identifiant de paiement) ; pour un virement ou un devis particulier,
+     nous envoyons au client un lien avec ?ref=… une fois l'acompte reçu. Le code est repris dans le mail reçu, pour vérification. */
+  var PAY = C.paiement || {}, accesRef = "";
+  try {
+    var qp = new URLSearchParams(location.search);
+    var fq = (qp.get("f") || "").toLowerCase();
+    if (fq === "confort" || fq === "premium") {
+      var pf; try { pf = JSON.parse(localStorage.getItem("cdh:questionnaire:prefill") || "null") || {}; } catch (e) { pf = {}; }
+      pf.formule = fq; localStorage.setItem("cdh:questionnaire:prefill", JSON.stringify(pf));
+    }
+    var vu = String(qp.get("cs") || qp.get("ref") || "").replace(/[^\w\-]/g, "").slice(0, 120);
+    if (vu.length >= 6) { localStorage.setItem("cdh:q:acces", vu); try { history.replaceState(null, "", location.pathname); } catch (e) {} }
+    accesRef = localStorage.getItem("cdh:q:acces") || "";
+  } catch (e) {}
+  if (PAY.acompteConfort && accesRef.length < 6) {
+    var gate = $("#q-gate"), btns = $("#q-gate-btns"), pre = {}; try { pre = JSON.parse(localStorage.getItem("cdh:questionnaire:prefill") || "null") || {}; } catch (e) {}
+    var T0 = window.CDH_TARIFS || {}, ordre = pre.formule === "premium" ? ["premium", "confort"] : ["confort", "premium"];
+    btns.innerHTML = ordre.map(function (k, i) {
+      var url = k === "premium" ? PAY.acomptePremium : PAY.acompteConfort, f = T0.formules && T0.formules[k];
+      if (!url || !f) return "";
+      var m = (Math.round(f.prix * T0.acompte * 100) / 100).toLocaleString("fr-FR", { minimumFractionDigits: 2 }) + " €";
+      return '<a class="btn ' + (i === 0 ? "peche" : "trait") + '" href="' + url + '" rel="noopener">Régler l\'acompte ' + f.nom + " : " + m + "</a>";
+    }).join("");
+    gate.hidden = false; document.querySelector(".q-layout").style.display = "none";
+    return;
+  }
   build();
   if (restaurer()) { $("#q-reprise").hidden = false; }
   else prefill();

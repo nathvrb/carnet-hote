@@ -423,8 +423,8 @@
     var payHtml = function () {
       var P = C.paiement || {}, k = lastState && lastState.formule, url = k === "premium" ? P.acomptePremium : k === "confort" ? P.acompteConfort : "";
       if (!url || !lastQuote || !T.formules[k] || Math.abs(lastQuote.acompte - T.formules[k].prix * T.acompte) > 0.005) return "";
-      return '<span class="suite">Vous pouvez aussi régler dès maintenant l\'acompte de ' + eur(lastQuote.acompte, true) + ' par carte bancaire (paiement sécurisé par Stripe). C\'est facultatif : nous confirmons votre commande sous 24 h dans tous les cas.</span>' +
-        '<a class="btn peche small" href="' + url + '" target="_blank" rel="noopener">Régler l\'acompte de ' + eur(lastQuote.acompte, true) + '</a>';
+      return '<span class="suite">Pour lancer la création de votre livret, réglez l\'acompte de ' + eur(lastQuote.acompte, true) + ' par carte bancaire (paiement sécurisé par Stripe). Le questionnaire de votre logement s\'ouvre automatiquement juste après le paiement.</span>' +
+        '<a class="btn peche small" href="' + url + '" rel="noopener">Régler l\'acompte de ' + eur(lastQuote.acompte, true) + '</a>';
     };
     var done = function (sent) {
       btn.disabled = false; btn.textContent = "Envoyer ma demande";
@@ -432,8 +432,7 @@
       if (sent) {
         status.className = "form-status ok";
         status.innerHTML = "<b>Demande envoyée.</b><span>Merci " + esc(nom.value.trim().split(" ")[0]) + " ! Nous vous répondons personnellement sous 24 h à " + esc(mv) + " (aucun e-mail automatique n'est envoyé).</span>" +
-          '<span class="suite">En attendant, vous pouvez déjà décrire votre logement : le questionnaire prend environ 30 minutes et vos réponses se sauvegardent.</span>' +
-          '<a class="btn sapin small" href="questionnaire.html">Remplir mon questionnaire maintenant</a>' + payHtml();
+          (payHtml() || '<span class="suite">Dans notre réponse, vous recevrez le devis et le lien pour régler l\'acompte. Le questionnaire de votre logement s\'ouvre dès que l\'acompte est réglé.</span>');
         /* Les informations déjà données sont reprises dans le questionnaire (stockées sur l'appareil, pas dans l'adresse) */
         try { var st = state(); localStorage.setItem("cdh:questionnaire:prefill", JSON.stringify({ nom: nom.value.trim(), email: mv, tel: document.getElementById("r-tel").value.trim(), logement: document.getElementById("r-lieu").value.trim(), formule: st.formule, type: st.type, couleur: st.couleur, couleurPerso: st.couleurPerso, nomMaquette: st.nomMaquette })); } catch (e) {}
       } else {

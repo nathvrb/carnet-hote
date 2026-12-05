@@ -236,3 +236,12 @@
   .q-rep-row .q-rm { justify-self: start; margin: 0; }
   .q-sw { width: 64px; }
 }
+
+/* Écran « acompte d'abord » : le questionnaire s'ouvre après le paiement */
+.q-gate { max-width: 640px; margin: 0 auto; padding: 56px 0 72px; }
+.q-gate-sur { margin: 0 0 10px; font-size: 12.5px; font-weight: 600; letter-spacing: .14em; text-transform: uppercase; color: var(--peche-fonce, #B04E29); }
+.q-gate h1 { margin: 0 0 16px; font-size: clamp(30px, 5vw, 42px); line-height: 1.1; }
+.q-gate-lead { margin: 0 0 28px; font-size: 17px; line-height: 1.6; color: var(--encre-2, #44505c); }
+.q-gate-btns { display: grid; gap: 12px; margin-bottom: 26px; }
+.q-gate-btns .btn { justify-content: center; width: 100%; }
+.q-gate-note { margin: 0; font-size: 14.5px; line-height: 1.6; color: var(--encre-3, #5b6772); }
