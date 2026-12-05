@@ -195,6 +195,227 @@
       "verifie": "2026-10-31",
       "requete": "Biscuiterie Gerthoffer Burnhaupt-le-Haut",
       "note": "39 rue de la Gare ; coordonnées du centre du village, à affiner."
+    },
+    "the-dubliners-strasbourg": {
+      "nom": "The Dubliners",
+      "type": "adresse",
+      "categorie": "bar",
+      "ville": "Strasbourg",
+      "geo": [
+        48.58008,
+        7.74977
+      ],
+      "precision": "exacte",
+      "verifie": "2026-12-05",
+      "requete": "The Dubliners 7 Rue du Vieux Marché aux Poissons Strasbourg"
+    },
+    "mama-bubbele-strasbourg": {
+      "nom": "Mama Bubbele",
+      "type": "adresse",
+      "categorie": "restaurant",
+      "ville": "Strasbourg",
+      "geo": [
+        48.57946,
+        7.75167
+      ],
+      "precision": "exacte",
+      "verifie": "2026-12-05",
+      "requete": "Mama Bubbele Place du Corbeau Strasbourg"
+    },
+    "flam-s-strasbourg": {
+      "nom": "Flam's",
+      "type": "adresse",
+      "categorie": "restaurant",
+      "ville": "Strasbourg",
+      "geo": [
+        48.57839,
+        7.75279
+      ],
+      "precision": "exacte",
+      "verifie": "2026-12-05",
+      "requete": "Flam's 19 Rue d'Austerlitz Strasbourg"
+    },
+    "la-gare-mandise-strasbourg": {
+      "nom": "La Gare'Mandise",
+      "type": "adresse",
+      "categorie": "boulangerie",
+      "ville": "Strasbourg",
+      "geo": [
+        48.58403,
+        7.73626
+      ],
+      "precision": "exacte",
+      "verifie": "2026-12-05",
+      "requete": "La Gare'Mandise 8 Place de la Gare Strasbourg"
+    },
+    "pharmacie-de-la-gare-strasbourg": {
+      "nom": "Pharmacie de la Gare",
+      "type": "adresse",
+      "categorie": "pharmacie",
+      "ville": "Strasbourg",
+      "geo": [
+        48.58403,
+        7.73626
+      ],
+      "precision": "exacte",
+      "verifie": "2026-12-05",
+      "requete": "Pharmacie de la Gare 8 Place de la Gare Strasbourg",
+      "note": "8 place de la Gare. Lun.–ven. 8 h 30–19 h, sam. 8 h 30–12 h et 13 h 30–16 h."
+    },
+    "lidl-route-des-romains-strasbourg": {
+      "nom": "Lidl Route des Romains",
+      "type": "adresse",
+      "categorie": "courses",
+      "ville": "Strasbourg",
+      "geo": [
+        48.57968,
+        7.71479
+      ],
+      "precision": "exacte",
+      "verifie": "2026-12-05",
+      "requete": "Lidl 66 Route des Romains Strasbourg"
+    },
+    "cathedrale-notre-dame-strasbourg": {
+      "nom": "Cathédrale Notre-Dame",
+      "type": "activite",
+      "categorie": "culture",
+      "ville": "Strasbourg",
+      "geo": [
+        48.58167,
+        7.75083
+      ],
+      "precision": "exacte",
+      "verifie": "2026-12-05",
+      "wiki": "Cathédrale Notre-Dame de Strasbourg|Strasbourg Cathedral",
+      "requete": "Cathédrale Notre-Dame de Strasbourg"
+    },
+    "la-petite-france-strasbourg": {
+      "nom": "La Petite France",
+      "type": "activite",
+      "categorie": "balade",
+      "ville": "Strasbourg",
+      "geo": [
+        48.58083,
+        7.74056
+      ],
+      "precision": "exacte",
+      "verifie": "2026-12-05",
+      "wiki": "Petite France (Strasbourg)|Petite France, Strasbourg",
+      "requete": "Petite France Strasbourg"
+    },
+    "barrage-vauban-strasbourg": {
+      "nom": "Barrage Vauban",
+      "type": "activite",
+      "categorie": "balade",
+      "ville": "Strasbourg",
+      "geo": [
+        48.57944,
+        7.73806
+      ],
+      "precision": "exacte",
+      "verifie": "2026-12-05",
+      "wiki": "Barrage Vauban",
+      "requete": "Barrage Vauban Strasbourg"
+    },
+    "musee-d-art-moderne-et-contemporain-strasbourg": {
+      "nom": "Musée d'Art moderne et contemporain",
+      "type": "activite",
+      "categorie": "culture",
+      "ville": "Strasbourg",
+      "geo": [
+        48.57945,
+        7.73609
+      ],
+      "precision": "exacte",
+      "verifie": "2026-12-05",
+      "wiki": "Musée d'Art moderne et contemporain de Strasbourg|Musée d'Art Moderne et Contemporain (Strasbourg)",
+      "requete": "Musée d'Art moderne et contemporain Strasbourg",
+      "note": "Mar.–dim., fermé le lundi."
+    },
+    "palais-rohan-strasbourg": {
+      "nom": "Palais Rohan",
+      "type": "activite",
+      "categorie": "culture",
+      "ville": "Strasbourg",
+      "geo": [
+        48.58083,
+        7.75222
+      ],
+      "precision": "exacte",
+      "verifie": "2026-12-05",
+      "wiki": "Palais Rohan (Strasbourg)|Palais Rohan, Strasbourg",
+      "requete": "Palais Rohan Strasbourg"
+    },
+    "place-kleber-strasbourg": {
+      "nom": "Place Kléber",
+      "type": "activite",
+      "categorie": "balade",
+      "ville": "Strasbourg",
+      "geo": [
+        48.58352,
+        7.74577
+      ],
+      "precision": "exacte",
+      "verifie": "2026-12-05",
+      "wiki": "Place Kléber",
+      "requete": "Place Kléber Strasbourg"
+    },
+    "marche-de-noel-christkindelsmarik-strasbourg": {
+      "nom": "Marché de Noël (Christkindelsmärik)",
+      "type": "activite",
+      "categorie": "sortie",
+      "ville": "Strasbourg",
+      "geo": [
+        48.58509,
+        7.75042
+      ],
+      "precision": "exacte",
+      "verifie": "2026-12-05",
+      "wiki": "Place Broglie|Christkindelsmärik, Strasbourg",
+      "requete": "Christkindelsmärik Place Broglie Strasbourg",
+      "note": "Saisonnier : fin novembre au 24 décembre (2026 : 27/11–24/12, 11 h 30–21 h)."
+    },
+    "parc-de-l-orangerie-strasbourg": {
+      "nom": "Parc de l'Orangerie",
+      "type": "activite",
+      "categorie": "famille",
+      "ville": "Strasbourg",
+      "geo": [
+        48.59188,
+        7.776
+      ],
+      "precision": "exacte",
+      "verifie": "2026-12-05",
+      "wiki": "Parc de l'Orangerie",
+      "requete": "Parc de l'Orangerie Strasbourg"
+    },
+    "le-vaisseau-strasbourg": {
+      "nom": "Le Vaisseau",
+      "type": "activite",
+      "categorie": "famille",
+      "ville": "Strasbourg",
+      "geo": [
+        48.57292,
+        7.77128
+      ],
+      "precision": "exacte",
+      "verifie": "2026-12-05",
+      "wiki": "Le Vaisseau",
+      "requete": "Le Vaisseau Strasbourg"
+    },
+    "nouvel-hopital-civil-strasbourg": {
+      "nom": "Nouvel Hôpital Civil",
+      "type": "adresse",
+      "categorie": "sante",
+      "ville": "Strasbourg",
+      "geo": [
+        48.576,
+        7.745
+      ],
+      "precision": "exacte",
+      "verifie": "2026-12-05",
+      "requete": "Nouvel Hôpital Civil Strasbourg",
+      "note": "Urgences 24 h/24, 1 place de l'Hôpital."
     }
   }
 }
