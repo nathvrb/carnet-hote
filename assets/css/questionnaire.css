@@ -245,3 +245,5 @@
 .q-gate-btns { display: grid; gap: 12px; margin-bottom: 26px; }
 .q-gate-btns .btn { justify-content: center; width: 100%; }
 .q-gate-note { margin: 0; font-size: 14.5px; line-height: 1.6; color: var(--encre-3, #5b6772); }
+.q-gate-status { margin: 0 0 18px; padding: 14px 16px; border-radius: 12px; background: var(--pierre, #EBE3D6); font-size: 15.5px; line-height: 1.55; }
+.q-gate-back { margin: 22px 0 0; }

@@ -31,11 +31,13 @@
 
 <main class="wrap q-main">
   <section class="q-gate" id="q-gate" hidden>
-    <p class="q-gate-sur">Votre commande</p>
-    <h1>Une dernière étape avant le questionnaire</h1>
-    <p class="q-gate-lead">Le questionnaire s'ouvre dès que l'acompte de 50 % est réglé : c'est lui qui lance la création de votre livret. Le paiement se fait par carte, de façon sécurisée par Stripe, et le questionnaire s'ouvre tout seul juste après.</p>
+    <p class="q-gate-sur">Dernière étape</p>
+    <h1 id="q-gate-h">Réglez l'acompte pour envoyer votre questionnaire</h1>
+    <p class="q-gate-lead" id="q-gate-lead"></p>
     <div class="q-gate-btns" id="q-gate-btns"></div>
-    <p class="q-gate-note">Devis particulier, plusieurs logements ou paiement par virement ? Écrivez-nous à <a data-mail href="#"></a> : nous vous envoyons le lien de paiement et l'accès au questionnaire.</p>
+    <p class="q-gate-status" id="q-gate-status" role="status" aria-live="polite" hidden></p>
+    <p class="q-gate-note" id="q-gate-note">Un souci avec le paiement ? Écrivez-nous à <a data-mail href="#"></a>.</p>
+    <p class="q-gate-back"><button type="button" class="btn trait small" id="q-gate-back">← Revenir à mes réponses</button></p>
   </section>
   <div class="q-layout">
     <aside class="q-side" aria-label="Avancement">
@@ -88,6 +90,6 @@
 <script src="assets/js/config.js?v=60"></script>
 <script src="assets/js/tarifs.js?v=63"></script>
 <script src="assets/js/store.js?v=52"></script>
-<script src="assets/js/questionnaire.js?v=60"></script>
+<script src="assets/js/questionnaire.js?v=62"></script>
 </body>
 </html>

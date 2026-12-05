@@ -1007,6 +1007,46 @@
       return;
     }
     if (!$("#q-ok").checked) { $("#q-ok").focus(); msg("Cochez la case d'accord pour envoyer le questionnaire.", "err"); return; }
+    if (besoinPaiement()) { montrerPaiement(); return; }
+    envoyer();
+  });
+
+  /* ---------- acompte : demandé au moment d'envoyer le questionnaire ---------- */
+  var PAY = C.paiement || {}, attente = false;
+  function acces() { try { return localStorage.getItem("cdh:q:acces") || ""; } catch (e) { return ""; } }
+  function besoinPaiement() { return !!PAY.acompteConfort && acces().length < 6; }
+  function infoDevis() { try { return JSON.parse(localStorage.getItem("cdh:q:devis") || "null") || {}; } catch (e) { return {}; } }
+  function montrerPaiement() {
+    var dv = infoDevis(), f = (formule() || dv.formule || "").toLowerCase(), k = f.indexOf("premium") === 0 ? "premium" : "confort";
+    var url = k === "premium" ? PAY.acomptePremium : PAY.acompteConfort, T0 = window.CDH_TARIFS || {}, fo = T0.formules && T0.formules[k];
+    var montant = fo ? (Math.round(fo.prix * T0.acompte * 100) / 100).toLocaleString("fr-FR", { minimumFractionDigits: 2 }) + " €" : "";
+    var g = $("#q-gate"), btns = $("#q-gate-btns"), st = $("#q-gate-status");
+    st.hidden = true; $("#q-gate-note").hidden = false; $("#q-gate-back").parentNode.hidden = false;
+    if (dv.simple === false || !url) {
+      $("#q-gate-h").textContent = "Votre devis personnalisé";
+      $("#q-gate-lead").textContent = "Votre devis comporte plusieurs logements ou des options : le montant de l'acompte est précis à votre situation. Envoyez votre questionnaire : nous vous répondons sous 24 h avec le lien de paiement exact, et la création de votre livret démarre dès l'acompte réglé.";
+      btns.innerHTML = '<button type="button" class="btn peche" id="q-gate-go">Envoyer mon questionnaire</button>';
+      $("#q-gate-go").addEventListener("click", function () { g.hidden = true; document.querySelector(".q-layout").style.display = ""; envoyer(true); });
+    } else {
+      $("#q-gate-h").textContent = "Réglez l'acompte de " + montant;
+      $("#q-gate-lead").textContent = "Réglez l'acompte de 50 % pour envoyer votre questionnaire et lancer la création de votre livret. Le paiement se fait par carte, de façon sécurisée par Stripe, dans un nouvel onglet. Gardez cette page ouverte : votre questionnaire et vos photos partent automatiquement dès que le paiement est reçu.";
+      btns.innerHTML = '<a class="btn peche" id="q-gate-pay" href="' + url + '" target="_blank" rel="noopener">Régler l\'acompte Confort : '.replace("Confort", fo ? fo.nom : "Confort") + montant + "</a>";
+      $("#q-gate-pay").addEventListener("click", function () { attente = true; st.hidden = false; st.textContent = "En attente de votre paiement… Gardez cette page ouverte."; });
+    }
+    document.querySelector(".q-layout").style.display = "none"; g.hidden = false; window.scrollTo({ top: 0 });
+  }
+  $("#q-gate-back").addEventListener("click", function () { attente = false; $("#q-gate").hidden = true; document.querySelector(".q-layout").style.display = ""; });
+  window.addEventListener("storage", function (e) {
+    if (e.key !== "cdh:q:acces" || !e.newValue || e.newValue.length < 6 || !attente) return;
+    attente = false;
+    try { localStorage.setItem("cdh:q:envoi", String(Date.now())); } catch (x) {}
+    $("#q-gate-status").hidden = false; $("#q-gate-status").textContent = "Paiement reçu, merci ! Envoi de votre questionnaire…";
+    $("#q-gate-btns").innerHTML = ""; $("#q-gate-back").parentNode.hidden = true;
+    document.querySelector(".q-layout").style.display = ""; $("#q-gate").hidden = true; window.scrollTo({ top: 0 });
+    envoyer();
+  });
+
+  function envoyer(sansPaiement) {
     var text = recap(), btn = $("#q-send"), endpoint = C.formulaireQuestionnaire || C.formulaireDevis || "";
     if (!endpoint) { fallback(text); return; }
     btn.disabled = true; var lab = btn.textContent; btn.textContent = "Envoi…"; msg("");
@@ -1019,7 +1059,7 @@
       if (nbEnvois === null) return;
       var body = new URLSearchParams();
       body.set("_subject", "Questionnaire · " + (val("logement") || val("nom")));
-      body.set("email", val("email")); body.set("nom", val("nom")); body.set("logement", val("logement")); body.set("formule", formule()); body.set("Référence de paiement (acompte)", accesRef || "non renseignée");
+      body.set("email", val("email")); body.set("nom", val("nom")); body.set("logement", val("logement")); body.set("formule", formule()); body.set("Référence de paiement (acompte)", acces() || "NON RÉGLÉ : devis personnalisé, envoyer le lien de paiement exact");
       lire().forEach(function (b) { body.set(b.titre, b.lignes.join("\n")); });
       var okPh = photos.filter(function (p) { return p.ok && p.nom; }), logo = fichiers.filter(function (f) { return f.ok && f.kind === "logo"; });
       var autres = fichiers.filter(function (f) { return f.ok && f.kind !== "logo"; }), ko = fichiers.filter(function (f) { return f.echec; });
@@ -1033,7 +1073,7 @@
       return fetch(endpoint, { method: "POST", headers: { "Content-Type": "application/x-www-form-urlencoded", "Accept": "application/json" }, body: body.toString() })
         .then(function (r) {
           if (!r.ok) throw new Error("http");
-          try { localStorage.removeItem(KEY); } catch (e) {}
+          try { localStorage.removeItem(KEY); localStorage.removeItem("cdh:q:acces"); localStorage.removeItem("cdh:q:devis"); localStorage.removeItem("cdh:q:envoi"); } catch (e) {}
           form.hidden = true; $("#q-final").hidden = true; $("#q-tools").hidden = true;
           $("#q-merci").hidden = false; $("#q-merci-nom").textContent = (val("nom").split(" ")[0] || "").trim();
           if (ko.length) { var mk = $("#q-merci-ko"); mk.hidden = false; mk.textContent = nb("Ces fichiers n'ont pas pu partir : " + ko.map(function (f) { return f.orig; }).join(", ") + ". Envoyez-les-nous à " + (C.email || "") + "."); }
@@ -1041,7 +1081,7 @@
         })
         .catch(function () { btn.disabled = false; btn.textContent = lab; fallback(text); });
     });
-  });
+  }
   function aller(el) {
     if (!el) return;
     el.scrollIntoView({ behavior: "smooth", block: "center" });
@@ -1065,36 +1105,38 @@
   /* ---------- démarrage ---------- */
   document.querySelectorAll("[data-brand]").forEach(function (el) { el.textContent = C.marque || el.textContent; });
   document.querySelectorAll("[data-mail]").forEach(function (a) { a.href = "mailto:" + (C.email || "") + "?subject=" + encodeURIComponent("Questionnaire"); a.textContent = C.email || a.textContent; });
-  /* Accès au questionnaire : seulement après le règlement de l'acompte.
-     Stripe renvoie ici après le paiement (?cs=identifiant de paiement) ; pour un virement ou un devis particulier,
-     nous envoyons au client un lien avec ?ref=… une fois l'acompte reçu. Le code est repris dans le mail reçu, pour vérification. */
-  var PAY = C.paiement || {}, accesRef = "";
+  /* Retour de Stripe après le paiement de l'acompte (?cs=identifiant de paiement) ou lien de notre part (?ref=…) */
+  var revenuDePaiement = false;
   try {
-    var qp = new URLSearchParams(location.search);
-    var fq = (qp.get("f") || "").toLowerCase();
+    var qp = new URLSearchParams(location.search), fq = (qp.get("f") || "").toLowerCase();
     if (fq === "confort" || fq === "premium") {
       var pf; try { pf = JSON.parse(localStorage.getItem("cdh:questionnaire:prefill") || "null") || {}; } catch (e) { pf = {}; }
       pf.formule = fq; localStorage.setItem("cdh:questionnaire:prefill", JSON.stringify(pf));
     }
     var vu = String(qp.get("cs") || qp.get("ref") || "").replace(/[^\w\-]/g, "").slice(0, 120);
-    if (vu.length >= 6) { localStorage.setItem("cdh:q:acces", vu); try { history.replaceState(null, "", location.pathname); } catch (e) {} }
-    accesRef = localStorage.getItem("cdh:q:acces") || "";
+    if (vu.length >= 6) { localStorage.setItem("cdh:q:acces", vu); revenuDePaiement = true; try { history.replaceState(null, "", location.pathname); } catch (e) {} }
   } catch (e) {}
-  if (PAY.acompteConfort && accesRef.length < 6) {
-    var gate = $("#q-gate"), btns = $("#q-gate-btns"), pre = {}; try { pre = JSON.parse(localStorage.getItem("cdh:questionnaire:prefill") || "null") || {}; } catch (e) {}
-    var T0 = window.CDH_TARIFS || {}, ordre = pre.formule === "premium" ? ["premium", "confort"] : ["confort", "premium"];
-    btns.innerHTML = ordre.map(function (k, i) {
-      var url = k === "premium" ? PAY.acomptePremium : PAY.acompteConfort, f = T0.formules && T0.formules[k];
-      if (!url || !f) return "";
-      var m = (Math.round(f.prix * T0.acompte * 100) / 100).toLocaleString("fr-FR", { minimumFractionDigits: 2 }) + " €";
-      return '<a class="btn ' + (i === 0 ? "peche" : "trait") + '" href="' + url + '" rel="noopener">Régler l\'acompte ' + f.nom + " : " + m + "</a>";
-    }).join("");
-    gate.hidden = false; document.querySelector(".q-layout").style.display = "none";
-    return;
-  }
   build();
   if (restaurer()) { $("#q-reprise").hidden = false; }
   else prefill();
   /* couleur du bandeau ou nom imprimé déjà donnés : on les montre cochés */
   change(); suivre();
+
+  /* Onglet ouvert par Stripe : si le questionnaire part déjà depuis l'autre onglet, on le dit ; sinon on le propose ici */
+  if (revenuDePaiement) {
+    var lay = document.querySelector(".q-layout"), g = $("#q-gate");
+    lay.style.display = "none"; g.hidden = false;
+    $("#q-gate-h").textContent = "Paiement reçu, merci !"; $("#q-gate-lead").textContent = "Nous vérifions que votre questionnaire est bien parti…";
+    $("#q-gate-btns").innerHTML = ""; $("#q-gate-back").parentNode.hidden = true; $("#q-gate-note").hidden = true;
+    setTimeout(function () {
+      var t = 0; try { t = +localStorage.getItem("cdh:q:envoi") || 0; } catch (e) {}
+      if (Date.now() - t < 20000) {
+        $("#q-gate-lead").textContent = "Votre questionnaire est en cours d'envoi depuis l'autre onglet. Vous pouvez fermer celui-ci.";
+      } else {
+        g.hidden = true; lay.style.display = "";
+        var rp = $("#q-reprise"); rp.textContent = "Paiement reçu, merci ! Vérifiez vos réponses, ajoutez de nouveau vos photos si besoin, puis cliquez sur « Envoyer »."; rp.hidden = false;
+        window.scrollTo({ top: 0 });
+      }
+    }, 2500);
+  }
 })();
