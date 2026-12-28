@@ -53,6 +53,7 @@
   /* ---------- textes de l'interface ---------- */
   var TXT = {
     fr: {
+      nav: { accueil: "Accueil", logement: "Logement", alentours: "Alentours" }, equip: "Équipements", bonnesAdresses: "Bonnes adresses", contacterHote: "Contacter l'hôte", question: "Une question ? Chauffage, parking, poubelles…", questionLabel: "Posez votre question ou cherchez dans le livret", menu: "Menu du livret",
       lieu: { location: "Le logement", maison: "La maison", hotel: "L'hôtel" },
       toc: { arrivee: "Arrivée", services: "Services", adresses: "Adresses", carte: "Carte", activites: "À faire", depart: "Départ", urgences: "Urgences" },
       demo: "Exemple de livret réalisé par {m}. Logement, hôtes et commerces fictifs.", demoCta: "Créer le mien",
@@ -90,6 +91,7 @@
       locale: "fr-FR"
     },
     en: {
+      nav: { accueil: "Home", logement: "The stay", alentours: "Nearby" }, equip: "Equipment", bonnesAdresses: "Good places", contacterHote: "Contact your host", question: "A question? Heating, parking, bins…", questionLabel: "Ask a question or search the welcome book", menu: "Welcome book menu",
       lieu: { location: "The place", maison: "The house", hotel: "The hotel" },
       toc: { arrivee: "Arrival", services: "Extras", adresses: "Addresses", carte: "Map", activites: "Things to do", depart: "Check-out", urgences: "Emergency" },
       demo: "Sample welcome book made by {m}. Property, hosts and shops are fictional.", demoCta: "Get mine",
@@ -127,6 +129,7 @@
       locale: "en-GB"
     },
     de: {
+      nav: { accueil: "Start", logement: "Unterkunft", alentours: "Umgebung" }, equip: "Ausstattung", bonnesAdresses: "Gute Adressen", contacterHote: "Gastgeber kontaktieren", question: "Eine Frage? Heizung, Parken, Müll…", questionLabel: "Stellen Sie eine Frage oder suchen Sie im Willkommensbuch", menu: "Menü",
       lieu: { location: "Die Unterkunft", maison: "Das Haus", hotel: "Das Hotel" },
       toc: { arrivee: "Anreise", services: "Extras", adresses: "Adressen", carte: "Karte", activites: "Ausflüge", depart: "Abreise", urgences: "Notfall" },
       demo: "Beispiel eines Willkommensbuchs von {m}. Unterkunft, Gastgeber und Geschäfte sind frei erfunden.", demoCta: "Mein eigenes erstellen",
@@ -163,6 +166,7 @@
       locale: "de-DE"
     },
     it: {
+      nav: { accueil: "Home", logement: "Alloggio", alentours: "Dintorni" }, equip: "Dotazioni", bonnesAdresses: "Buoni indirizzi", contacterHote: "Contatta l'host", question: "Una domanda? Riscaldamento, parcheggio, rifiuti…", questionLabel: "Fate una domanda o cercate nella guida", menu: "Menu della guida",
       lieu: { location: "L'alloggio", maison: "La casa", hotel: "L'hotel" },
       toc: { arrivee: "Arrivo", services: "Extra", adresses: "Indirizzi", carte: "Mappa", activites: "Da fare", depart: "Partenza", urgences: "Emergenze" },
       demo: "Esempio di guida di benvenuto realizzata da {m}. Alloggio, host e negozi sono fittizi.", demoCta: "Crea la mia",
@@ -199,6 +203,7 @@
       locale: "it-IT"
     },
     es: {
+      nav: { accueil: "Inicio", logement: "Alojamiento", alentours: "Alrededores" }, equip: "Equipamiento", bonnesAdresses: "Buenas direcciones", contacterHote: "Contactar al anfitrión", question: "¿Una pregunta? Calefacción, aparcamiento, basura…", questionLabel: "Haga una pregunta o busque en la guía", menu: "Menú de la guía",
       lieu: { location: "El alojamiento", maison: "La casa", hotel: "El hotel" },
       toc: { arrivee: "Llegada", services: "Extras", adresses: "Direcciones", carte: "Mapa", activites: "Qué hacer", depart: "Salida", urgences: "Urgencias" },
       demo: "Ejemplo de guía de bienvenida realizada por {m}. Alojamiento, anfitriones y comercios ficticios.", demoCta: "Crear la mía",
@@ -235,6 +240,7 @@
       locale: "es-ES"
     },
     nl: {
+      nav: { accueil: "Start", logement: "Verblijf", alentours: "Omgeving" }, equip: "Voorzieningen", bonnesAdresses: "Goede adressen", contacterHote: "Contact met de gastheer", question: "Een vraag? Verwarming, parkeren, afval…", questionLabel: "Stel een vraag of zoek in het welkomstboek", menu: "Menu",
       lieu: { location: "De accommodatie", maison: "Het huis", hotel: "Het hotel" },
       toc: { arrivee: "Aankomst", services: "Extra's", adresses: "Adressen", carte: "Kaart", activites: "Te doen", depart: "Vertrek", urgences: "Noodgevallen" },
       demo: "Voorbeeld van een welkomstboek gemaakt door {m}. Accommodatie, gastheren en winkels zijn fictief.", demoCta: "Maak het mijne",
@@ -527,15 +533,32 @@
     if ((d.activites || []).length) secs.push(["activites", t.toc.activites]);
     if (d.depart.length) secs.push(["depart", t.toc.depart]);
     secs.push(["urgences", t.toc.urgences]);
-    var HUBI = { arrivee: "cle", logement: "maison", services: "cadeau", adresses: "pin", carte: "carte", activites: "montagne", depart: "valise", urgences: "hopital" };
+    var HUBI_UNUSED = { arrivee: "cle", logement: "maison", services: "cadeau", adresses: "pin", carte: "carte", activites: "montagne", depart: "valise", urgences: "hopital" };
     var hubN = { logement: (d.rubriques || []).length, services: (d.services || []).length, adresses: (d.adresses || []).length, activites: (d.activites || []).length };
-    h.push('<section class="hub" aria-labelledby="hub-t"><h2 id="hub-t">' + esc(t.hubTitre) + "</h2>" +
-      '<div class="search-wrap"><div class="search">' + I("recherche") + '<input id="q" type="search" placeholder="' + esc(t.recherche) + '" aria-label="' + esc(t.rechercheLabel) + '" autocomplete="off"><button class="search-clear" type="button" id="q-clear" aria-label="' + esc(t.effacer) + '" hidden>' + I("croix", "ico-s") + '</button></div><p class="search-info" id="q-info" hidden></p></div>' +
-      '<ul class="hub-grid">' + secs.map(function (s) {
-        var hint = t.hub[s[0]]; if (typeof hint === "function") hint = hint(hubN[s[0]] || 0);
-        return '<li><a class="hub-tile' + (s[0] === "urgences" ? " ht-sos" : "") + '" href="#s-' + s[0] + '" data-jump="' + s[0] + '"><span class="ht-ico" aria-hidden="true">' + I(HUBI[s[0]] || "info") + '</span><span class="ht-t"><b>' + esc(s[1]) + "</b><small>" + esc(hint || "") + "</small></span></a></li>";
-      }).join("") + "</ul></section>");
-    h.push('<nav class="toc" aria-label="Sommaire"><ul>' + secs.map(function (s) { return '<li><a href="#s-' + s[0] + '" data-s="' + s[0] + '">' + esc(s[1]) + "</a></li>"; }).join("") + "</ul></nav>");
+    var wifi0 = d.wifi || {}, tel0 = hote.tel ? window.cdhTel(hote.tel) : "";
+    var alent = (d.adresses || []).length ? "adresses" : (d.activites || []).length ? "activites" : hasMap ? "carte" : "";
+    var tiles = [];
+    if (wifi0.reseau) tiles.push({ k: "wifi", ico: "wifi", t: t.wifi, s: wifi0.reseau, panel: true });
+    if (hasArr) tiles.push({ k: "arrivee", ico: "cle", t: t.arrivee, s: hor.arrivee || t.hub.arrivee });
+    if (d.depart.length || hor.depart) tiles.push({ k: "depart", ico: "valise", t: t.depart, s: hor.depart || t.hub.depart, to: d.depart.length ? "depart" : "logement" });
+    if ((d.rubriques || []).length) tiles.push({ k: "logement", ico: "lavelinge", t: t.equip, s: t.hub.logement(d.rubriques.length) });
+    if (alent) tiles.push({ k: alent, ico: "pin", t: t.bonnesAdresses, s: alent === "carte" ? t.hub.carte : t.hub[alent]((d[alent] || []).length) });
+    if (tel0 || hote.email || hote.whatsapp) tiles.push({ k: "contact", ico: "message", t: t.contacterHote, s: hote.nom || "", panel: true });
+    h.push('<section class="hub" id="s-accueil" aria-label="' + esc(t.hubTitre) + '">' +
+      '<div class="search-wrap"><div class="search">' + I("recherche") + '<input id="q" type="search" placeholder="' + esc(t.question) + '" aria-label="' + esc(t.questionLabel) + '" autocomplete="off"><button class="search-clear" type="button" id="q-clear" aria-label="' + esc(t.effacer) + '" hidden>' + I("croix", "ico-s") + '</button></div><p class="search-info" id="q-info" hidden></p></div>' +
+      '<ul class="hub-grid">' + tiles.map(function (x) {
+        var inner = '<span class="ht-ico" aria-hidden="true">' + I(x.ico) + '</span><span class="ht-t"><b>' + esc(x.t) + "</b><small>" + esc(x.s || "") + "</small></span>";
+        if (x.panel) return '<li><button class="hub-tile" type="button" data-panel="hp-' + x.k + '" aria-expanded="false" aria-controls="hp-' + x.k + '">' + inner + "</button></li>";
+        var to = x.to || x.k;
+        return '<li><a class="hub-tile" href="#s-' + esc(to) + '" data-jump="' + esc(to) + '">' + inner + "</a></li>";
+      }).join("") + "</ul>");
+    if (wifi0.reseau) h.push('<div class="hub-panel" id="hp-wifi" hidden><div class="wifi-grid"><small>' + esc(t.reseau) + '</small><span></span><span class="tile-value">' + esc(wifi0.reseau) + '</span><span></span>' +
+      (wifi0.motDePasse ? "<small>" + esc(t.mdp) + '</small><span></span><span class="tile-value mono" id="wifi-pass2">' + esc(wifi0.motDePasse) + '</span><button class="btn small primary" type="button" id="copy-wifi2">' + I("copier", "ico-s") + "<span>" + esc(t.copier) + "</span></button>" : "") + "</div></div>");
+    if (tel0 || hote.email || hote.whatsapp) h.push('<div class="hub-panel" id="hp-contact" hidden>' + (hote.reponse ? '<p class="contact-num">' + esc(hote.reponse) + "</p>" : "") + '<div class="contact-row">' +
+      (tel0 ? '<a class="btn primary" href="tel:' + esc(tel0) + '">' + I("telephone", "ico-s") + esc(t.appeler) + "</a>" : "") +
+      (hote.whatsapp ? '<a class="btn" href="https://wa.me/' + esc(digits(hote.whatsapp)) + '" target="_blank" rel="noopener">' + I("message", "ico-s") + "WhatsApp</a>" : "") +
+      (hote.email ? '<a class="btn" href="mailto:' + esc(hote.email) + '">' + I("mail", "ico-s") + esc(t.email) + "</a>" : "") + "</div></div>");
+    h.push("</section>");
 
     /* Avant votre arrivée */
     if (hasArr) {
@@ -670,14 +693,14 @@
     var tel = hote.tel ? window.cdhTel(hote.tel) : "";
     h.push('<section class="quick">');
     if (wifi.reseau) {
-      h.push('<div class="tile wide wifi"><span class="tile-label">' + I("wifi", "ico-s") + esc(t.wifi) + '</span><div class="wifi-grid"><small>' + esc(t.reseau) + '</small><span></span><span class="tile-value">' + esc(wifi.reseau) + '</span><span></span>' +
+      h.push('<div class="tile wide wifi k-dup"><span class="tile-label">' + I("wifi", "ico-s") + esc(t.wifi) + '</span><div class="wifi-grid"><small>' + esc(t.reseau) + '</small><span></span><span class="tile-value">' + esc(wifi.reseau) + '</span><span></span>' +
         (wifi.motDePasse ? "<small>" + esc(t.mdp) + '</small><span></span><span class="tile-value mono" id="wifi-pass">' + esc(wifi.motDePasse) + '</span><button class="btn small" type="button" id="copy-wifi">' + I("copier", "ico-s") + "<span>" + esc(t.copier) + "</span></button>" : "") +
         "</div></div>");
     }
-    if (hor.arrivee) h.push('<div class="tile"><span class="tile-label">' + I("cle", "ico-s") + esc(t.arrivee) + '</span><span class="tile-value">' + esc(hor.arrivee) + "</span></div>");
-    if (hor.depart) h.push('<div class="tile"><span class="tile-label">' + I("valise", "ico-s") + esc(t.depart) + '</span><span class="tile-value">' + esc(hor.depart) + "</span></div>");
+    if (hor.arrivee) h.push('<div class="tile k-dup"><span class="tile-label">' + I("cle", "ico-s") + esc(t.arrivee) + '</span><span class="tile-value">' + esc(hor.arrivee) + "</span></div>");
+    if (hor.depart) h.push('<div class="tile k-dup"><span class="tile-label">' + I("valise", "ico-s") + esc(t.depart) + '</span><span class="tile-value">' + esc(hor.depart) + "</span></div>");
     if (tel || hote.email) {
-      h.push('<div class="tile wide contact"><span class="tile-label">' + I("telephone", "ico-s") + esc(t.contacter) + " " + esc(hote.nom || t.hote) + "</span>" +
+      h.push('<div class="tile wide contact k-dup"><span class="tile-label">' + I("telephone", "ico-s") + esc(t.contacter) + " " + esc(hote.nom || t.hote) + "</span>" +
         (hote.reponse ? '<span class="contact-num">' + esc(hote.reponse) + "</span>" : "") +
         '<div class="contact-row">' +
         (tel ? '<a class="btn primary" href="tel:' + esc(tel) + '">' + I("telephone", "ico-s") + esc(t.appeler) + "</a>" : "") +
@@ -689,6 +712,14 @@
     if (d.geo) h.push('<div class="tile wide meteo" id="meteo" hidden></div>');
     h.push('<a class="tile wide sos-link" href="#s-urgences" data-jump="urgences"><span class="tile-label">' + I("hopital", "ico-s") + esc(t.urgence) + '</span><span class="tile-value">112 · 15 · 17 · 18</span></a>');
     h.push("</section></aside></div></main>");
+    var navItems = [["accueil", "maison", t.nav.accueil]];
+    if (hasArr) navItems.push(["arrivee", "cle", t.toc.arrivee]);
+    navItems.push(["logement", "lit", t.nav.logement]);
+    if (alent) navItems.push([alent, "carte", t.nav.alentours]);
+    h.push('<nav class="botnav" aria-label="' + esc(t.menu) + '"><ul>' + navItems.map(function (n, i) {
+      return '<li><a href="#s-' + n[0] + '" data-nav="' + n[0] + '"' + (i === 0 ? ' aria-current="true"' : "") + '><span class="bn-ico" aria-hidden="true">' + I(n[1]) + "</span><span>" + esc(n[2]) + "</span></a></li>";
+    }).join("") + "</ul></nav>");
+
 
     app.innerHTML = h.join("");
     bind(d, t, lang);
@@ -1104,6 +1135,22 @@
       });
     }
 
+    /* tuiles Wi-Fi et Contact : ouvrent leur panneau sous les tuiles */
+    app.querySelectorAll("[data-panel]").forEach(function (b) {
+      b.addEventListener("click", function () {
+        var open = b.getAttribute("aria-expanded") !== "true";
+        app.querySelectorAll("[data-panel]").forEach(function (o) { o.setAttribute("aria-expanded", "false"); var pn = document.getElementById(o.dataset.panel); if (pn) pn.hidden = true; });
+        var pn = document.getElementById(b.dataset.panel); if (!pn) return;
+        b.setAttribute("aria-expanded", String(open)); pn.hidden = !open;
+      });
+    });
+    var copy2 = document.getElementById("copy-wifi2");
+    if (copy2) copy2.addEventListener("click", function () {
+      window.cdhCopy(d.wifi.motDePasse, document.getElementById("wifi-pass2")).then(function (ok) {
+        if (ok) { copy2.querySelector("span").textContent = t.copie; toast(t.mdpCopie); setTimeout(function () { copy2.querySelector("span").textContent = t.copier; }, 2000); }
+        else toast(t.mdpSel);
+      });
+    });
     var copy = document.getElementById("copy-wifi");
     if (copy) copy.addEventListener("click", function () {
       window.cdhCopy(d.wifi.motDePasse, document.getElementById("wifi-pass")).then(function (ok) {
@@ -1152,28 +1199,27 @@
     }
     progress();
 
-    var links = app.querySelectorAll(".toc a");
-    /* le sommaire défile tout seul pour que la partie en cours reste visible */
-    var tocBar = app.querySelector(".toc");
-    function showChip(id) {
-      if (!tocBar) return;
-      var chip = tocBar.querySelector('a[data-s="' + id + '"]'); if (!chip) return;
-      var left = chip.offsetLeft - (tocBar.clientWidth - chip.offsetWidth) / 2;
-      tocBar.scrollTo({ left: Math.max(0, left), behavior: smooth() });
+    /* barre de menu du bas : la rubrique en cours est mise en avant */
+    var navs = app.querySelectorAll(".botnav a");
+    var NAVOF = { arrivee: "arrivee", logement: "logement", services: "logement", depart: "logement", adresses: "alentours", carte: "alentours", activites: "alentours" };
+    function setNav(k) { navs.forEach(function (l) { var m = l.dataset.nav; var grp = m === "accueil" ? "accueil" : (NAVOF[m] || m); l.setAttribute("aria-current", String(grp === k)); }); }
+    function onScroll() {
+      var hub = document.getElementById("s-accueil");
+      if (hub && hub.getBoundingClientRect().bottom > window.innerHeight * 0.35) { setNav("accueil"); return; }
+      var cur = "";
+      app.querySelectorAll("[data-sec]").forEach(function (sec) { if (!sec.hidden && sec.getBoundingClientRect().top < window.innerHeight * 0.4) cur = sec.id.replace("s-", ""); });
+      if (cur && NAVOF[cur]) setNav(NAVOF[cur]); else if (cur === "urgences") setNav("");
     }
-    if ("IntersectionObserver" in window) {
-      var io = new IntersectionObserver(function (entries) {
-        entries.forEach(function (e) {
-          if (e.isIntersecting) {
-            var id = e.target.id.replace("s-", "");
-            links.forEach(function (l) { l.setAttribute("aria-current", String(l.dataset.s === id)); });
-            showChip(id);
-          }
-        });
-      }, { rootMargin: "-30% 0px -60% 0px" });
-      app.querySelectorAll("[data-sec]").forEach(function (s) { io.observe(s); });
-    }
-    app.querySelectorAll(".toc a, [data-jump]").forEach(function (l) {
+    if (navs.length) { if (window.__cdhNav) window.removeEventListener("scroll", window.__cdhNav); window.__cdhNav = function () { requestAnimationFrame(onScroll); }; window.addEventListener("scroll", window.__cdhNav, { passive: true }); onScroll(); }
+    navs.forEach(function (l) {
+      l.addEventListener("click", function (ev) {
+        ev.preventDefault();
+        if (l.dataset.nav === "accueil") { window.scrollTo({ top: 0, behavior: smooth() }); return; }
+        var target = document.getElementById("s-" + l.dataset.nav);
+        if (target) goTo(target, "start", smooth());
+      });
+    });
+    app.querySelectorAll("[data-jump]").forEach(function (l) {
       l.addEventListener("click", function (ev) {
         var target = document.getElementById(l.getAttribute("href").slice(1));
         if (target) { ev.preventDefault(); goTo(target, "start", smooth()); }

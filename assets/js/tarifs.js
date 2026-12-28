@@ -96,7 +96,7 @@ window.CDH_TARIFS = {
       mensuel: 7.9,
       populaire: true,
       accroche: "Votre console incluse : vous modifiez le livret vous-même, quand vous voulez.",
-      inclus: ["Livret en ligne en continu, QR code permanent tant que le forfait est actif", "Console : modifications et publication en direct", "Message du moment (travaux, événement…)", "Retour à une version précédente en un clic", "Statistiques de consultation sur 30 jours", "Modification faite par nous : 15 € l'unité"]
+      inclus: ["Livret en ligne en continu, QR code permanent tant que le forfait est actif", "Console : modifications et publication en direct", "Réponses immédiates aux questions de vos voyageurs, à partir de votre livret", "Message du moment (travaux, événement…)", "Retour à une version précédente en un clic", "Statistiques de consultation sur 30 jours", "Modification faite par nous : 15 € l'unité"]
     },
     serenite: {
       nom: "Sérénité",
