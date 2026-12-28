@@ -232,6 +232,27 @@ p, li { text-wrap: pretty; }
   width: 42px; height: 42px; border-radius: 12px; border: 0; background: transparent; cursor: pointer; color: var(--ink-soft);
   display: grid; place-items: center;
 }
+.search { margin: 0; }
+.search input { padding-right: 96px; }
+.search-clear { right: 50px; }
+.search-send {
+  position: absolute; right: 6px; top: 50%; transform: translateY(-50%);
+  width: 40px; height: 40px; border-radius: 12px; border: 0; cursor: pointer;
+  background: var(--accent); color: var(--on-accent); display: grid; place-items: center;
+}
+.ia-card { background: var(--panel); border-radius: 16px; box-shadow: var(--shadow); padding: 14px 16px 12px; display: grid; gap: 10px; margin-top: 10px; border-left: 0; }
+.ia-text { margin: 0; line-height: 1.5; }
+.ia-actions { display: flex; flex-wrap: wrap; gap: 8px; }
+.ia-actions:empty { display: none; }
+.ia-note { margin: 0; font-size: 12px; color: var(--ink-soft); }
+.ia-wait { margin: 0; display: flex; align-items: center; gap: 10px; color: var(--ink-soft); font-weight: 600; }
+.ia-dots { display: inline-flex; gap: 4px; }
+.ia-dots i { width: 6px; height: 6px; border-radius: 50%; background: var(--ac); opacity: .35; }
+@media (prefers-reduced-motion: no-preference) {
+  .ia-dots i { animation: iaDot 1s infinite ease-in-out; }
+  .ia-dots i:nth-child(2) { animation-delay: .15s; } .ia-dots i:nth-child(3) { animation-delay: .3s; }
+  @keyframes iaDot { 0%, 100% { opacity: .3; transform: translateY(0); } 50% { opacity: 1; transform: translateY(-3px); } }
+}
 .search-info { font-size: 15px; color: var(--ink-soft); margin: 10px 4px 0; font-weight: 600; }
 .hub-grid { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
 .hub-tile {
@@ -681,7 +702,10 @@ button.lg { cursor: pointer; }
   .cover h1 { font-size: clamp(1.75rem, 7.6vw, 2.2rem); font-weight: 500; }
   .cover-sub { font-size: 14px; font-weight: 500; }
   .hub { gap: 10px; margin-top: -30px; }
-  .search input { min-height: 48px; border-radius: 14px; border-width: 1.2px; font-size: 16px; font-weight: 500; padding-left: 42px; }
+  .search input { min-height: 48px; border-radius: 14px; border-width: 1.2px; font-size: 16px; font-weight: 500; padding-left: 42px; padding-right: 86px; }
+  .search-send { width: 36px; height: 36px; border-radius: 10px; }
+  .search-clear { right: 44px; width: 38px; height: 38px; }
+  .ia-text { font-size: 15px; }
   .search > .ico { left: 14px; width: 18px; height: 18px; }
   .hub-grid { gap: 8px; }
   .hub-tile { grid-template-columns: 32px minmax(0, 1fr); gap: 9px; padding: 10px 10px; border-radius: 14px; }
