@@ -54,7 +54,7 @@ window.CDH_LIVRETS["nid-des-tanneurs"] = {
         photo: "photos/nid-des-tanneurs/boite-a-cles.jpg",
         texte: "La boîte à clés est fixée à droite de la porte de l'immeuble, sous la sonnette « Nid des Tanneurs ».",
         etapes: [
-          "Composez le code 2408 et tirez le volet vers le bas.",
+          "Composez le code que nous vous envoyons par message avant votre arrivée, puis tirez le volet vers le bas.",
           "Prenez le trousseau : la clé ronde ouvre l'immeuble, la clé plate ouvre l'appartement.",
           "Montez au 3e étage, porte de gauche.",
           "Refermez la boîte et brouillez le code."
@@ -210,7 +210,7 @@ window.CDH_LIVRETS["nid-des-tanneurs"] = {
           titre: "Getting the keys",
           texte: "The key box is on the right of the building's front door, under the “Nid des Tanneurs” doorbell.",
           etapes: [
-            "Enter code 2408 and pull the cover down.",
+            "Enter the code we send you by message before your arrival, then pull the cover down.",
             "Take the keys: the round key opens the building, the flat key opens the apartment.",
             "Go up to the 3rd floor, door on the left.",
             "Close the box and scramble the code."
@@ -593,7 +593,7 @@ window.CDH_LIVRETS["bastide-aux-amandiers"] = {
     blocs: [
       { icone: "train", titre: "En train", texte: "La gare TGV d'Avignon est à 50 minutes. Nous pouvons vous conseiller un taxi ou une agence de location de voitures." },
       { icone: "voiture", titre: "En voiture", texte: "Depuis Bonnieux, prenez la route de Lourmarin sur 2 km, puis le chemin de terre à droite après le panneau « La Bastide aux Amandiers ». Roulez doucement !" },
-      { icone: "cle", titre: "À votre arrivée", texte: "Le portail s'ouvre avec le code 1987#. Garez-vous sous les platanes : nous venons vous accueillir. Si vous arrivez après 19 h, prévenez-nous." }
+      { icone: "cle", titre: "À votre arrivée", texte: "Le portail s'ouvre avec le code que nous vous envoyons avant votre arrivée. Garez-vous sous les platanes : nous venons vous accueillir. Si vous arrivez après 19 h, prévenez-nous." }
     ]
   },
   rubriques: [
@@ -717,7 +717,7 @@ window.CDH_LIVRETS["bastide-aux-amandiers"] = {
       blocs: [
         { titre: "By train", texte: "Avignon TGV station is 50 minutes away. We can recommend a taxi or a car hire company." },
         { titre: "By car", texte: "From Bonnieux, take the road to Lourmarin for 2 km, then the dirt track on the right after the “La Bastide aux Amandiers” sign. Drive slowly!" },
-        { titre: "When you arrive", texte: "The gate opens with code 1987#. Park under the plane trees and we'll come and greet you. If you're arriving after 7 pm, let us know." }
+        { titre: "When you arrive", texte: "The gate opens with the code we send you before your arrival. Park under the plane trees and we'll come and greet you. If you're arriving after 7 pm, let us know." }
       ]
     },
     rubriques: [
