@@ -15,7 +15,14 @@ const ORIGINES = [/^https:\/\/(www\.)?carnetdhote\.fr$/, /^http:\/\/localhost(:\
 const RUBRIQUES = ["wifi", "arrivee", "logement", "services", "adresses", "carte", "activites", "depart", "urgences", "contact"];
 
 const SB_URL = Deno.env.get("SUPABASE_URL") ?? "";
-const SB_KEY = Deno.env.get("SUPABASE_SERVICE_ROLE_KEY") ?? "";
+// clé serveur : nouvelle clé secrète (sb_secret_…) si présente, sinon l'ancienne service_role
+function cleServeur() {
+  const brut = Deno.env.get("SUPABASE_SECRET_KEYS") ?? "";
+  try { const o = JSON.parse(brut); const v = Object.values(o ?? {})[0]; if (typeof v === "string" && v) return v; } catch { /* pas de JSON */ }
+  if (brut.startsWith("sb_secret_")) return brut;
+  return Deno.env.get("SUPABASE_SERVICE_ROLE_KEY") ?? "";
+}
+const SB_KEY = cleServeur();
 const MISTRAL = Deno.env.get("MISTRAL_API_KEY") ?? "";
 const CLIENTS = (Deno.env.get("CDH_IA_CLIENTS") ?? "").toLowerCase() === "oui";
 
@@ -45,7 +52,7 @@ async function rpc(nom: string, args: unknown) {
     headers: { apikey: SB_KEY, Authorization: `Bearer ${SB_KEY}`, "Content-Type": "application/json" },
     body: JSON.stringify(args),
   });
-  if (!r.ok) throw new Error(`${nom} ${r.status}`);
+  if (!r.ok) throw new Error(`${nom} ${r.status} ${await r.text()}`);
   const txt = await r.text();
   return txt ? JSON.parse(txt) : null;
 }
