@@ -53,7 +53,7 @@
   /* ---------- textes de l'interface ---------- */
   var TXT = {
     fr: {
-      nav: { accueil: "Accueil", logement: "Logement", alentours: "Alentours" }, equip: "Équipements", bonnesAdresses: "Bonnes adresses", contacterHote: "Contacter l'hôte", question: "Une question ? Chauffage, parking, poubelles…", questionLabel: "Posez votre question ou cherchez dans le livret", menu: "Menu du livret",
+      nav: { accueil: "Accueil", logement: "Logement", alentours: "Alentours" }, equip: "Équipements", bonnesAdresses: "Bonnes adresses", contacterHote: "Contacter l'hôte", question: "Une question ? Chauffage, parking…", questionLabel: "Posez votre question ou cherchez dans le livret", menu: "Menu du livret",
       lieu: { location: "Le logement", maison: "La maison", hotel: "L'hôtel" },
       toc: { arrivee: "Arrivée", services: "Services", adresses: "Adresses", carte: "Carte", activites: "À faire", depart: "Départ", urgences: "Urgences" },
       demo: "Exemple de livret réalisé par {m}. Logement, hôtes et commerces fictifs.", demoCta: "Créer le mien",
@@ -91,7 +91,7 @@
       locale: "fr-FR"
     },
     en: {
-      nav: { accueil: "Home", logement: "The stay", alentours: "Nearby" }, equip: "Equipment", bonnesAdresses: "Good places", contacterHote: "Contact your host", question: "A question? Heating, parking, bins…", questionLabel: "Ask a question or search the welcome book", menu: "Welcome book menu",
+      nav: { accueil: "Home", logement: "The stay", alentours: "Nearby" }, equip: "Equipment", bonnesAdresses: "Good places", contacterHote: "Contact your host", question: "A question? Heating, parking…", questionLabel: "Ask a question or search the welcome book", menu: "Welcome book menu",
       lieu: { location: "The place", maison: "The house", hotel: "The hotel" },
       toc: { arrivee: "Arrival", services: "Extras", adresses: "Addresses", carte: "Map", activites: "Things to do", depart: "Check-out", urgences: "Emergency" },
       demo: "Sample welcome book made by {m}. Property, hosts and shops are fictional.", demoCta: "Get mine",
@@ -129,7 +129,7 @@
       locale: "en-GB"
     },
     de: {
-      nav: { accueil: "Start", logement: "Unterkunft", alentours: "Umgebung" }, equip: "Ausstattung", bonnesAdresses: "Gute Adressen", contacterHote: "Gastgeber kontaktieren", question: "Eine Frage? Heizung, Parken, Müll…", questionLabel: "Stellen Sie eine Frage oder suchen Sie im Willkommensbuch", menu: "Menü",
+      nav: { accueil: "Start", logement: "Unterkunft", alentours: "Umgebung" }, equip: "Ausstattung", bonnesAdresses: "Gute Adressen", contacterHote: "Gastgeber kontaktieren", question: "Eine Frage? Heizung, Parken…", questionLabel: "Stellen Sie eine Frage oder suchen Sie im Willkommensbuch", menu: "Menü",
       lieu: { location: "Die Unterkunft", maison: "Das Haus", hotel: "Das Hotel" },
       toc: { arrivee: "Anreise", services: "Extras", adresses: "Adressen", carte: "Karte", activites: "Ausflüge", depart: "Abreise", urgences: "Notfall" },
       demo: "Beispiel eines Willkommensbuchs von {m}. Unterkunft, Gastgeber und Geschäfte sind frei erfunden.", demoCta: "Mein eigenes erstellen",
@@ -166,7 +166,7 @@
       locale: "de-DE"
     },
     it: {
-      nav: { accueil: "Home", logement: "Alloggio", alentours: "Dintorni" }, equip: "Dotazioni", bonnesAdresses: "Buoni indirizzi", contacterHote: "Contatta l'host", question: "Una domanda? Riscaldamento, parcheggio, rifiuti…", questionLabel: "Fate una domanda o cercate nella guida", menu: "Menu della guida",
+      nav: { accueil: "Home", logement: "Alloggio", alentours: "Dintorni" }, equip: "Dotazioni", bonnesAdresses: "Buoni indirizzi", contacterHote: "Contatta l'host", question: "Una domanda? Parcheggio, Wi-Fi…", questionLabel: "Fate una domanda o cercate nella guida", menu: "Menu della guida",
       lieu: { location: "L'alloggio", maison: "La casa", hotel: "L'hotel" },
       toc: { arrivee: "Arrivo", services: "Extra", adresses: "Indirizzi", carte: "Mappa", activites: "Da fare", depart: "Partenza", urgences: "Emergenze" },
       demo: "Esempio di guida di benvenuto realizzata da {m}. Alloggio, host e negozi sono fittizi.", demoCta: "Crea la mia",
@@ -203,7 +203,7 @@
       locale: "it-IT"
     },
     es: {
-      nav: { accueil: "Inicio", logement: "Alojamiento", alentours: "Alrededores" }, equip: "Equipamiento", bonnesAdresses: "Buenas direcciones", contacterHote: "Contactar al anfitrión", question: "¿Una pregunta? Calefacción, aparcamiento, basura…", questionLabel: "Haga una pregunta o busque en la guía", menu: "Menú de la guía",
+      nav: { accueil: "Inicio", logement: "Alojamiento", alentours: "Alrededores" }, equip: "Equipamiento", bonnesAdresses: "Buenas direcciones", contacterHote: "Contactar al anfitrión", question: "¿Una pregunta? Parking, Wi-Fi…", questionLabel: "Haga una pregunta o busque en la guía", menu: "Menú de la guía",
       lieu: { location: "El alojamiento", maison: "La casa", hotel: "El hotel" },
       toc: { arrivee: "Llegada", services: "Extras", adresses: "Direcciones", carte: "Mapa", activites: "Qué hacer", depart: "Salida", urgences: "Urgencias" },
       demo: "Ejemplo de guía de bienvenida realizada por {m}. Alojamiento, anfitriones y comercios ficticios.", demoCta: "Crear la mía",
@@ -240,7 +240,7 @@
       locale: "es-ES"
     },
     nl: {
-      nav: { accueil: "Start", logement: "Verblijf", alentours: "Omgeving" }, equip: "Voorzieningen", bonnesAdresses: "Goede adressen", contacterHote: "Contact met de gastheer", question: "Een vraag? Verwarming, parkeren, afval…", questionLabel: "Stel een vraag of zoek in het welkomstboek", menu: "Menu",
+      nav: { accueil: "Start", logement: "Verblijf", alentours: "Omgeving" }, equip: "Voorzieningen", bonnesAdresses: "Goede adressen", contacterHote: "Contact met de gastheer", question: "Een vraag? Parkeren, wifi…", questionLabel: "Stel een vraag of zoek in het welkomstboek", menu: "Menu",
       lieu: { location: "De accommodatie", maison: "Het huis", hotel: "Het hotel" },
       toc: { arrivee: "Aankomst", services: "Extra's", adresses: "Adressen", carte: "Kaart", activites: "Te doen", depart: "Vertrek", urgences: "Noodgevallen" },
       demo: "Voorbeeld van een welkomstboek gemaakt door {m}. Accommodatie, gastheren en winkels zijn fictief.", demoCta: "Maak het mijne",
