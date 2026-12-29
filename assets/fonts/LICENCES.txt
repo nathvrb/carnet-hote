@@ -3,3 +3,7 @@ Toutes sont publiées sous licence SIL Open Font License 1.1 (usage commercial a
 Brygada 1918, Schibsted Grotesk, Caveat, Lora, Nunito Sans, Newsreader, Marcellus, Young Serif.
 Fichiers issus des paquets Fontsource (fontsource.org), sous-ensemble latin.
 Texte de la licence : https://openfontlicense.org
+
+Outfit (outfit.woff2, outfit-ext.woff2)
+Copyright 2021 The Outfit Project Authors (https://github.com/Outfitio/Outfit-Fonts)
+SIL Open Font License, Version 1.1
