@@ -18,8 +18,32 @@
   var reduit = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
   function erreur(t) { app.innerHTML = '<div class="mn-fin">' + I("alerte", "ico") + "<h1>Lien indisponible</h1><p>" + esc(t) + "</p></div>"; }
+  /* Exemple public : menage.html#demo, sans service ni envoi (vitrine, aperçu dans le téléphone) */
+  var DEMO = jeton === "demo";
+  if (window.name === "cdh-vitrine-menage") document.documentElement.classList.add("in-phone");
+  if (DEMO) {
+    if (window.name !== "cdh-vitrine-menage") document.body.insertAdjacentHTML("afterbegin", '<div class="mn-demo"><span>Exemple fictif, rien n\'est envoyé.</span><a href="index.html#offres">Voir l\'option</a></div>');
+    K = {
+      menageLire: function () { return Promise.resolve({
+        nom: "Le Nid des Tanneurs", telephone: "06 39 98 12 47",
+        horaires: "Départ des voyageurs : 11 h\nProchaine arrivée : 16 h\n2 voyageurs · 1 lit double",
+        cles: "Boîte à clés à droite de la porte, code 2408", linge: "Draps propres dans le placard du couloir", produits: "Sous l'évier de la cuisine",
+        consignes: "Aérer toutes les pièces. Poubelles dans la cour : bac jaune pour le plastique, mardi soir.",
+        preuves: false, nbPreuves: 3,
+        pieces: [
+          { nom: "Cuisine", photo: "photos/nid-des-tanneurs/cafetiere.jpg", taches: ["Vider le lave-vaisselle", "Plan de travail et plaques", "Frigo : jeter ce qui reste", "Capsules de café en place", "Sol"] },
+          { nom: "Chambre", taches: ["Changer les draps", "Serviettes propres pliées sur le lit", "Poussière et miroir", "Aspirateur"] },
+          { nom: "Salle de bain", taches: ["Douche et lavabo", "WC", "Recharger savon et papier", "Serviettes sales dans la machine"] },
+          { nom: "Salon", taches: ["Coussins en place", "Table basse", "Sol"] },
+          { nom: "Entrée", taches: ["Paillasson", "Clés remises dans la boîte"] }
+        ] }); },
+      menagePhoto: function () { return Promise.resolve("demo.jpg"); },
+      menageTerminer: function () { return Promise.resolve(1); },
+      menagePrevenir: function () {}
+    };
+  }
   if (!K || !K.menageLire) { erreur("Le service n'est pas disponible pour le moment."); return; }
-  if (!/^[A-Za-z0-9]{24,48}$/.test(jeton)) { erreur("Ce lien est incomplet. Demandez à l'hôte de vous le renvoyer."); return; }
+  if (!DEMO && !/^[A-Za-z0-9]{24,48}$/.test(jeton)) { erreur("Ce lien est incomplet. Demandez à l'hôte de vous le renvoyer."); return; }
 
   K.menageLire(jeton).then(function (r) {
     if (!r) { erreur("Ce lien n'est plus actif. Demandez le nouveau lien à l'hôte."); return; }

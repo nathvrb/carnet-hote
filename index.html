@@ -21,7 +21,7 @@
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"Carnet d'Hôte","url":"https://carnetdhote.fr/","inLanguage":"fr","description":"Livrets d'accueil digitaux avec QR code pour locations courte durée, maisons d'hôtes et hôtels."}</script>
 <link rel="stylesheet" href="assets/css/fonts.css?v=56">
 <link rel="stylesheet" href="assets/css/site.css?v=62">
-<link rel="stylesheet" href="assets/css/vitrine.css?v=3">
+<link rel="stylesheet" href="assets/css/vitrine.css?v=4">
 <script>document.documentElement.classList.add("js");</script>
 </head>
 <body>
@@ -95,8 +95,8 @@
         <p class="vx-kicker vx-kicker-fonce">Le livret</p>
         <h2 class="vx-h2" id="t-story">Du premier scan au départ, <em>tout est là.</em></h2>
         <div class="vx-stack" id="vx-stack">
-        <article class="vx-stp"><span class="vx-no">01</span><h3>Un accueil qui met à l'aise</h3><p>Dès l'ouverture : la photo du lieu, votre mot de bienvenue signé et ce qu'il faut savoir avant tout.</p></article>
-        <article class="vx-stp"><span class="vx-no">02</span><h3>Le Wi-Fi et vous joindre, en un geste</h3><p>Réseau et mot de passe à copier, heures d'arrivée et de départ, boutons pour vous appeler ou vous écrire.</p></article>
+        <article class="vx-stp"><span class="vx-no">01</span><h3>Un accueil qui met à l'aise</h3><p>Dès l'ouverture : la photo du lieu, une barre de recherche et toutes les rubriques en un coup d'œil.</p></article>
+        <article class="vx-stp"><span class="vx-no">02</span><h3>Le Wi-Fi et vous joindre, en un geste</h3><p>Réseau et mot de passe à copier, boutons pour vous appeler ou vous écrire, puis votre mot de bienvenue signé et l'essentiel à savoir.</p></article>
         <article class="vx-stp"><span class="vx-no">03</span><h3>Arriver sans vous attendre</h3><p>Adresse et itinéraire, accès en transports ou en voiture, boîte à clés expliquée en photo, pas à pas.</p></article>
         <article class="vx-stp"><span class="vx-no">04</span><h3>Le logement, notice comprise</h3><p>Lave-linge, cuisine, chauffage, règles de la maison. Et vos services en plus : départ tardif, petit-déjeuner, ménage.</p></article>
         <article class="vx-stp"><span class="vx-no">05</span><h3>Les adresses du quartier</h3><p>Boulangerie, restaurants, pharmacie, transports : classés par catégorie, avec le trajet à pied et l'itinéraire.</p></article>
@@ -108,7 +108,7 @@
       </div>
       <div class="vx-device">
         <div class="vx-dv-arch"></div>
-        <div class="vx-sphone" id="vx-sphone"><div class="vx-notch"></div><div class="vx-scr"><div class="vx-scroll" id="vx-scroll" tabindex="0" role="region" aria-label="Aperçu du livret : faites défiler l'écran"><img class="vx-reel" id="vx-reel" src="assets/vitrine/reel.jpg" width="600" height="11396" alt="Défilement d'un livret d'accueil : accueil, Wi-Fi, arrivée, logement, adresses, sorties, départ et urgences" decoding="async"></div></div></div>
+        <div class="vx-sphone" id="vx-sphone"><div class="vx-notch"></div><div class="vx-scr"><div class="vx-scroll" id="vx-scroll" tabindex="0" role="region" aria-label="Aperçu du livret : faites défiler l'écran"><img class="vx-reel" id="vx-reel" src="assets/vitrine/reel.jpg?v=2" width="600" height="13978" alt="Défilement d'un livret d'accueil : accueil, Wi-Fi, arrivée, logement, adresses, sorties, départ et urgences" decoding="async"></div></div></div>
         <p class="vx-hint" id="vx-hint" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6l5 5 5-5"/></svg>Faites défiler l'écran</p>
       </div>
     </div></div>
@@ -281,6 +281,25 @@
         </article>
       </div>
       <p class="note-bas">Maquettes indicatives&nbsp;: le rendu final dépend de la matière choisie.</p>
+    </div>
+  </section>
+
+  <!-- OPTION MÉNAGE : un plus, discret -->
+  <section class="band papier mng" id="menage" aria-labelledby="t-menage">
+    <div class="wrap mng-grid">
+      <div class="mng-txt">
+        <p class="vx-kicker vx-kicker-fonce">En option</p>
+        <h2 class="h2" id="t-menage">Et pour votre équipe de ménage</h2>
+        <p class="mng-lead">Un second livret, sur le même principe&nbsp;: un lien, pas de compte, pas d'application. La personne qui fait le ménage y trouve les horaires, vos consignes et la liste de chaque pièce.</p>
+        <ul class="mng-liste">
+          <li>Une liste à cocher par pièce, avec la photo du résultat attendu</li>
+          <li>Un signalement en deux gestes (casse, panne, objet oublié, linge ou produit à racheter), photo à l'appui</li>
+          <li>Un e-mail à chaque ménage terminé, ou seulement en cas de problème</li>
+        </ul>
+        <p class="mng-prix"><strong>3&nbsp;€ par mois et par logement.</strong> À ajouter quand vous voulez, depuis votre espace client.</p>
+        <div class="mng-cta"><a class="btn small trait" href="menage.html#demo" target="_blank" rel="noopener">Ouvrir l'exemple</a><a class="mng-lien" href="#offres">Voir les tarifs</a></div>
+      </div>
+      <div class="phone salon-phone mng-phone"><div class="screen"><iframe name="cdh-vitrine-menage" src="menage.html#demo" loading="lazy" title="Exemple de livret ménage : Le Nid des Tanneurs"></iframe></div></div>
     </div>
   </section>
 
@@ -582,6 +601,6 @@
 <script src="assets/js/qr.js?v=52"></script>
 <script src="assets/js/devis.js?v=66"></script>
 <script src="assets/js/site.js?v=62"></script>
-<script src="assets/js/vitrine.js?v=2"></script>
+<script src="assets/js/vitrine.js?v=3"></script>
 </body>
 </html>

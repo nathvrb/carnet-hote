@@ -1,7 +1,7 @@
 /* Vitrine : héros en 3D (suit la souris) et livret dont l'écran défile sous le doigt ou la molette. */
 (function () {
   "use strict";
-  var OFFS = [[0.0, 0.12303], [0.12303, 0.25799], [0.25799, 0.45507], [0.45507, 0.64812], [0.64812, 0.74491], [0.74491, 0.83398], [0.83398, 1.0]];
+  var OFFS = [[0.0, 0.05432], [0.05432, 0.15404], [0.15404, 0.31802], [0.31802, 0.50094], [0.50094, 0.74976], [0.74976, 0.82195], [0.82195, 1.0]];
   var reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
   /* ---------- héros : la scène suit la souris ---------- */
