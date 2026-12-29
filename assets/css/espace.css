@@ -248,3 +248,36 @@
 .qs-txt { font-weight: 600; overflow-wrap: anywhere; }
 .qs-ul small { grid-column: 1; color: var(--gris, #5B5045); }
 .qs-ul .btn { grid-column: 2; grid-row: 1 / span 2; }
+
+/* Ménage et linge */
+.es-box .meta { margin: 0; font-size: 13.5px; color: var(--ink-soft); }
+.es-box .actions { display: flex; flex-wrap: wrap; gap: 8px; }
+.es-box h3 { margin: 10px 0 0; font-size: 1rem; }
+.btn.small { min-height: 38px; padding: 0 12px; font-size: 14px; }
+.file-btn { position: relative; overflow: hidden; }
+.file-btn input { position: absolute; inset: 0; opacity: 0; cursor: pointer; }
+.radio { display: flex; gap: 10px; align-items: center; cursor: pointer; }
+.radio input { width: 18px; height: 18px; accent-color: var(--fob); }
+.mnx-off { margin: 0; display: flex; gap: 8px; align-items: flex-start; color: var(--ink-soft); }
+.mnx-lien { display: grid; gap: 8px; padding: 14px; border: 1px dashed var(--line-strong, var(--line)); border-radius: 2px; }
+.mnx-lien code { font-size: 13px; overflow-wrap: anywhere; color: var(--ink-soft); }
+.mnx-reg > summary { cursor: pointer; font-weight: 600; padding: 6px 0; }
+.mnx-reg .stack { padding-top: 10px; }
+.mnx-pieces { display: grid; gap: 12px; }
+.mnx-piece { display: grid; gap: 10px; padding: 14px; background: var(--field); border: 1px solid var(--line); border-radius: 2px; }
+.mnx-piece > .btn.tiny { justify-self: start; }
+.mnx-ph { display: flex; flex-wrap: wrap; gap: 8px; align-items: flex-end; }
+.mnx-ph img { width: 96px; height: 64px; object-fit: cover; border-radius: 2px; }
+.mnx-nb { max-width: 220px; }
+.mnx-sigs, .mnx-pass { list-style: none; margin: 6px 0 0; padding: 0; display: grid; gap: 8px; }
+.mnx-sigs li, .mnx-pass li { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 6px 12px; align-items: start; padding: 10px 12px; background: var(--field); border: 1px solid var(--line); border-radius: 2px; }
+.mnx-sigs li > div:not(.actions), .mnx-pass li > div:first-child { grid-column: 2; }
+.mnx-sigs li:not(:has(img)) > div:not(.actions), .mnx-pass li > div:first-child { grid-column: 1 / -1; }
+.mnx-sigs .actions { grid-column: 1 / -1; }
+.mnx-sigs li.fait { opacity: .65; }
+.mnx-sigs p, .mnx-pass p { margin: 2px 0 0; overflow-wrap: anywhere; }
+.mnx-sigs small, .mnx-pass small { color: var(--ink-soft); }
+.mnx-sigs img { width: 72px; height: 72px; object-fit: cover; border-radius: 2px; cursor: zoom-in; grid-row: 1; }
+.mnx-thumbs { grid-column: 1 / -1; display: flex; flex-wrap: wrap; gap: 6px; }
+.mnx-thumbs img { width: 72px; height: 72px; object-fit: cover; border-radius: 2px; cursor: zoom-in; }
+@media (max-width: 640px) { .mnx-piece .grid2 { grid-template-columns: 1fr; } }

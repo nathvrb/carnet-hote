@@ -38,6 +38,7 @@
     var t = document.createElement("div"); t.className = "toast"; t.setAttribute("role", "status"); t.textContent = text;
     document.body.appendChild(t); setTimeout(function () { t.remove(); }, 2600);
   }
+  window.cdhToast = toast;
   var validMail = function (s) { return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(String(s || "").trim()); };
   var hex = function (c) { return /^#[0-9a-f]{3,8}$/i.test(c || "") ? c : "#1F5B4C"; };
   var safeImg = function (s) { s = String(s || "").trim(); return /^(https?:\/\/|data:image\/|[\w.\/-])/i.test(s) && !/^javascript:/i.test(s) ? s : ""; };
@@ -147,6 +148,7 @@
       $("affiche-list").innerHTML = ls.length ? ls.map(afficheBloc).join("") : vide;
       $("questions-list").innerHTML = ls.length ? ls.map(questionsBloc).join("") : vide;
       ls.forEach(function (l) { chargerQuestions(l); });
+      if (window.cdhMenage) window.cdhMenage(ls, !!m.admin);
       accueil(ls); boutique(ls);
       panneau("accueil");
       show("tableau");

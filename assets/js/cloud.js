@@ -239,6 +239,31 @@
     },
     estPhotoCloud: function (src) { return !!src && ON && String(src).indexOf(BASE + "/storage/v1/object/public/") === 0; },
 
+    /* Livret ménage : hôte connecté */
+    menage: function (id) { return rpc("cdh_menage", { p_id: id }); },
+    menageEnregistrer: function (id, contenu) { return rpc("cdh_menage_enregistrer", { p_id: id, p_contenu: contenu }); },
+    menageNouveauLien: function (id) { return rpc("cdh_menage_nouveau_lien", { p_id: id }); },
+    menageHistorique: function (id) { return rpc("cdh_menage_historique", { p_id: id }); },
+    menageActiver: function (id, actif) { return rpc("cdh_menage_activer", { p_id: id, p_actif: !!actif }); },
+    signalementMaj: function (sid, garder, traite) { return rpc("cdh_signalement_maj", { p_signalement: sid, p_garder: garder, p_traite: traite }); },
+    photoMenage: function (path) {
+      return authed("GET", "/storage/v1/object/authenticated/menage/" + encPath(String(path || "")), { raw: true, timeout: 60000 });
+    },
+    /* Livret ménage : équipe de ménage, sans compte (lien secret) */
+    menageLire: function (jeton) { return request("POST", "/rest/v1/rpc/cdh_menage_lire", { body: { p_jeton: jeton }, timeout: 12000 }); },
+    menageTerminer: function (jeton, o) {
+      return request("POST", "/rest/v1/rpc/cdh_menage_terminer", { timeout: 20000, body: {
+        p_jeton: jeton, p_prenom: o.prenom, p_commentaire: o.commentaire || "", p_coches: o.coches || [], p_preuves: o.preuves || [], p_signalements: o.signalements || [] } });
+    },
+    menagePhoto: function (jeton, blob) {
+      var path = jeton + "/" + Date.now().toString(36) + "-" + Math.random().toString(36).slice(2, 8) + ".jpg";
+      return request("POST", "/storage/v1/object/menage/" + encPath(path), { blob: new Blob([blob], { type: "image/jpeg" }), timeout: 60000, headers: { "x-upsert": "false", Authorization: "Bearer " + KEY } })
+        .then(function () { return path; });
+    },
+    menagePrevenir: function (jeton, passage) {
+      return request("POST", "/functions/v1/cdh-menage", { body: { jeton: jeton, passage: passage }, timeout: 15000, keepalive: true }).catch(function () {});
+    },
+
     /* Voyageurs (sans compte) */
     livret: function (id) { return request("GET", "/rest/v1/rpc/cdh_livret?p_id=" + encodeURIComponent(id), { timeout: 10000 }); },
     compter: function (id) { return request("POST", "/rest/v1/rpc/cdh_compter", { body: { p_id: id }, keepalive: true, timeout: 8000 }).catch(function () {}); }

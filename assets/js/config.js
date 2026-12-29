@@ -46,7 +46,8 @@ window.CDH_CONFIG = {
     acomptePremium: "https://buy.stripe.com/5kQdRa2mTcfG0Bh2AmfAc01",   // 49,50 €
     autonomie: "https://buy.stripe.com/28EeVe1iPenO0Bhej4fAc02",        // 7,90 €/mois, essai 14 j
     serenite: "https://buy.stripe.com/9B6fZi0eLgvW97Nfn8fAc03",         // 19,90 €/mois, essai 14 j
-    portail: "https://billing.stripe.com/p/login/dRmfZif9F4Ne4Rx7UGfAc00" // gérer / résilier l'abonnement
+    portail: "https://billing.stripe.com/p/login/dRmfZif9F4Ne4Rx7UGfAc00", // gérer / résilier l'abonnement
+    menage: ""                                                            // option ménage 3 €/mois (lien Stripe à créer)
   },
   conditions: "Acompte de 50 % à la commande, non remboursable une fois le travail commencé. Essai de 14 jours après la mise en ligne, puis solde de la création et forfait (sans engagement, résiliable avec 30 jours de préavis). PDF du livret remis à l'arrêt du forfait après au moins 3 mois d'abonnement."
 };
