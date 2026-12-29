@@ -14,7 +14,13 @@ function cleServeur() {
 }
 const SB_KEY = cleServeur();
 const MISTRAL = Deno.env.get("MISTRAL_API_KEY") ?? "";
-const clientsActifs = () => (Deno.env.get("CDH_IA_CLIENTS") ?? "").trim().toLowerCase() === "oui";
+// Réglage CDH_IA_CLIENTS (nom et valeur tolérants aux espaces et aux majuscules)
+function reglageClients() {
+  const env = Deno.env.toObject();
+  const cle = Object.keys(env).find((k) => k.trim().toUpperCase() === "CDH_IA_CLIENTS");
+  return cle ? String(env[cle]).trim().toLowerCase().replace(/^"|"$/g, "") : null;
+}
+const clientsActifs = () => ["oui", "yes", "true", "1"].includes(reglageClients() ?? "");
 
 // Limite grossière par appareil (adresse IP), en mémoire : 6 questions par minute
 const parIp = new Map<string, number[]>();
@@ -117,7 +123,7 @@ Deno.serve(async (req) => {
   if (tropVite(ip)) return repondre({ indisponible: true, raison: "rythme" });
 
   const estDemo = DEMOS.includes(id);
-  if (!estDemo && !clientsActifs()) return repondre({ indisponible: true, raison: "clients" });
+  if (!estDemo && !clientsActifs()) return repondre({ indisponible: true, raison: reglageClients() === null ? "clients-absent" : "clients-non" });
 
   try {
     const pris = await rpc("cdh_ia_prendre", { p_id: id });
