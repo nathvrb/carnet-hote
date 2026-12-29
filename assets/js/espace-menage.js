@@ -14,6 +14,7 @@
     { nom: "Linge", taches: ["Lancer le linge sale", "Plier et ranger le linge propre", "Noter le linge abîmé ou manquant"] }
   ];
   var ETAT = {};   // id → { contenu, actif, jeton }
+  window.cdhMenageEtat = ETAT;
 
   window.cdhMenage = function (ls, admin) {
     var box = document.getElementById("menage-list"); if (!box) return;

@@ -150,6 +150,7 @@
       ls.forEach(function (l) { chargerQuestions(l); });
       if (window.cdhMenage) window.cdhMenage(ls, !!m.admin);
       accueil(ls); boutique(ls);
+      if (window.cdhParc) window.cdhParc(ls, !!m.admin);
       panneau("accueil");
       show("tableau");
       $("cards").querySelectorAll("img[data-cover]").forEach(function (img) { img.addEventListener("error", function () { img.remove(); }); });
@@ -179,12 +180,10 @@
     } else {
       hero = '<div class="hero"><div class="hero-txt"><p class="es-sur">Bonjour</p><h1>Bienvenue dans votre espace</h1><p class="lead">Aucun livret n\'est encore relié à ce compte. Écrivez-nous : nous l\'associons à votre compte.</p><div class="quick"><a class="btn primary" data-mail href="#">Nous écrire</a></div></div></div>';
     }
-    $("hero").innerHTML = hero;
+    if ($("hero")) $("hero").innerHTML = hero;
     document.querySelectorAll("#hero [data-mail]").forEach(function (a) { a.href = "mailto:" + (C.email || "") + "?subject=" + encodeURIComponent("Mon livret d'accueil"); });
     var ic = function (n) { return '<span class="tile-ic" aria-hidden="true">' + I(n, "ico-s") + "</span>"; };
     $("tiles").innerHTML =
-      '<article class="tile">' + ic("livre") + "<h2>Mes livrets</h2><p class=\"big\">" + ls.length + '</p><p class="meta">' + (ls.length ? en + " en ligne" : "Aucun livret relié") + '</p><button class="btn tiny" type="button" data-goto="livrets">Voir mes livrets</button></article>' +
-      '<article class="tile">' + ic("globe") + "<h2>Ouvertures</h2><p class=\"big\">" + vues + '</p><p class="meta">ces 30 derniers jours</p><button class="btn tiny" type="button" data-goto="stats">Voir les statistiques</button></article>' +
       '<article class="tile">' + ic("cadeau") + "<h2>Boutique</h2><p class=\"big\">" + T.supports.porteCles.prix + ' €</p><p class="meta">le porte-clés en plus, envoi compris en France</p><button class="btn tiny" type="button" data-goto="boutique">Commander</button></article>' +
       '<article class="tile">' + ic("message") + "<h2>Besoin d'aide ?</h2><p class=\"meta\">Une modification à nous confier, une question : nous répondons sous 24 h.</p><button class=\"btn tiny\" type=\"button\" data-goto=\"aide\">Aide et support</button></article>";
     var did = d ? d.id : "";
@@ -236,6 +235,7 @@
     var box = document.querySelector('[data-qs="' + l.id + '"]'); if (!box || !K.questions) return;
     K.questions(l.id).then(function (r) {
       r = r || {}; var qs = r.sansReponse || [], mois = +r.mois || 0, plaf = +r.plafond || 300;
+      if (window.cdhParcQuestions) window.cdhParcQuestions(l.id, r);
       box.querySelector(".qs-count").textContent = mois + (mois > 1 ? " questions posées" : " question posée") + " ce mois-ci (" + plaf + " incluses par mois)";
       var list = box.querySelector(".qs-list");
       if (!qs.length) { list.innerHTML = '<p class="vues-empty">' + (mois ? "Le livret a répondu à toutes les questions. Bravo !" : "Les questions de vos voyageurs s'afficheront ici.") + "</p>"; return; }

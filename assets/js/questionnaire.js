@@ -85,6 +85,7 @@
         { k: "email", l: "Votre e-mail", type: "email", ac: "email", req: 1, h: "Pour vous répondre et vous envoyer le lien de votre livret." },
         { k: "tel", l: "Votre téléphone", type: "tel", ac: "tel", h: "Facultatif : utile pour un point rapide au besoin." },
         { k: "type", l: "Type de logement", choix: ["Appartement", "Maison", "Gîte", "Chambres d'hôtes", "Hôtel"], req: 1 },
+        { k: "cadre", l: "Cadre du logement", choix: ["En ville", "À la campagne", "En bord de mer", "À la montagne"], h: "Pour le décor de votre logement dans votre espace client." },
         { k: "logement", l: "Nom du logement tel que vos voyageurs le connaissent", req: 1 },
         { k: "annonce", l: "Lien de l'annonce", type: "url", h: "Airbnb, Booking, Abritel ou votre site." },
         { k: "adresse", l: "Adresse complète", adresse: "ban", ac: "street-address", h: "Commencez à taper : choisissez votre adresse dans la liste.", req: 1 },
