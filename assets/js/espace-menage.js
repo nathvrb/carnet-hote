@@ -52,6 +52,10 @@
       '<label class="fld"><span>Horaires du ménage</span><textarea data-f="horaires" placeholder="Ex. : entre 11 h et 15 h les jours de départ">' + esc(c.horaires || "") + "</textarea></label>" +
       '<label class="fld"><span>Consignes générales</span><textarea class="tall" data-f="consignes" placeholder="Accès, produits, où ranger le linge, tri des déchets…">' + esc(c.consignes || "") + "</textarea></label>" +
       '<label class="fld"><span>Téléphone à appeler en cas de souci <small>(facultatif)</small></span><input data-f="telephone" type="tel" value="' + esc(c.telephone || "") + '"></label>' +
+      "<h3>Avant de commencer <small>(facultatif)</small></h3>" +
+      '<label class="fld"><span>Clés</span><input data-f="cles" maxlength="160" placeholder="Ex. : boîte à clés à gauche de la porte" value="' + esc(c.cles || "") + '"></label>' +
+      '<label class="fld"><span>Linge</span><input data-f="linge" maxlength="160" placeholder="Ex. : draps propres dans le placard du couloir" value="' + esc(c.linge || "") + '"></label>' +
+      '<label class="fld"><span>Produits</span><input data-f="produits" maxlength="160" placeholder="Ex. : sous l\'évier de la cuisine" value="' + esc(c.produits || "") + '"></label>' +
       "<h3>Checklist par pièce</h3><div class=\"mnx-pieces\">" + pieces.map(function (p, i) { return pieceHtml(p, i); }).join("") + "</div>" +
       '<div class="actions"><button class="btn" type="button" data-add-piece>' + I("plus", "ico-s") + "Ajouter une pièce</button>" + (pieces.length ? "" : '<button class="btn" type="button" data-types>Partir d\'une checklist type</button>') + "</div>" +
       "<h3>Photos de preuve</h3>" +
