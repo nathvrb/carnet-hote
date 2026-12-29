@@ -51,6 +51,7 @@
     batiments: BATIMENTS,
     pos: POS,
     choix: choix,
-    image: function (d, b) { return "assets/parc/" + d + "-" + b + ".webp?v=1"; }
+    image: function (d, b) { return "assets/parc/" + d + "-" + b + ".webp?v=2"; },
+    libre: function () { return "assets/parc/libre-libre.webp?v=2"; }
   };
 })();

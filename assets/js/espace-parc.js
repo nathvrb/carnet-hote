@@ -53,6 +53,10 @@
       "</div></div>" +
       '<div class="parc-scene" id="parc-scene"><div class="parc-monde" id="parc-monde"></div>' +
       '<section class="parc-fiche" id="parc-fiche" hidden aria-labelledby="pf-nom" tabindex="-1"></section></div>' +
+      (LS.length > 1 ? '<div class="parc-liste" role="list" aria-label="Vos logements">' + LS.map(function (l, i) {
+        var ch = choixDe(l);
+        return '<button type="button" role="listitem" class="pl-chip" data-ile="' + i + '"><span class="ile-ic ic-' + ch.decor + '" aria-hidden="true">' + I("maison", "ico-s") + "</span>" + esc(l.nom || l.id) + '<span class="ile-badge" data-badge-l="' + i + '" hidden></span></button>';
+      }).join("") + "</div>" : "") +
       "</div>";
     dessiner();
     completer();
@@ -78,64 +82,76 @@
       var b = document.querySelector('[data-badge="' + i + '"]'); if (!b) return;
       var q = QST[l.id], n = q && q.sansReponse ? q.sansReponse.length : 0;
       b.hidden = !n; b.textContent = n; b.title = n ? plur(n, "question sans réponse", "questions sans réponse") : "";
+      var b2 = document.querySelector('[data-badge-l="' + i + '"]'); if (b2) { b2.hidden = !n; b2.textContent = n; }
     });
   }
 
+  /* Une seule île : chaque logement est une parcelle carrée, les parcelles libres complètent le rectangle.
+     Pas des parcelles dans l'image (en fraction de sa largeur) : AX, AY ; sommet du losange à (50 %, 42,4 %). */
+  var AX = 0.3611, AY = 0.1914, SLOTS = [], LIBRES = [];
+  function grille(n) {
+    var c = Math.max(1, Math.ceil(Math.sqrt(n))), r = Math.ceil(n / c);
+    /* les logements en bord de mer vont sur le bord avant gauche, là où l'eau touche le bord de l'île */
+    var cases = [], k, i, j;
+    for (j = 0; j < r; j++) for (i = 0; i < c; i++) cases.push({ i: i, j: j });
+    var mer = [], autres = [];
+    LS.forEach(function (l, idx) { (choixDe(l).decor === "mer" ? mer : autres).push(idx); });
+    var avant = cases.filter(function (q) { return q.j === r - 1; }), reste = cases.filter(function (q) { return q.j !== r - 1; });
+    var ordre = [], pris = {};
+    mer.forEach(function (idx) { var q = avant.shift() || reste.shift(); ordre[idx] = q; });
+    var libres = avant.concat(reste);
+    autres.forEach(function (idx) { ordre[idx] = libres.shift(); });
+    return { c: c, r: r, slots: ordre, libres: libres };
+  }
   function placer() {
     var sc = $("parc-scene"), monde = $("parc-monde"); if (!sc || !monde) return;
     var n = LS.length, W = sc.clientWidth, compact = COMPACT();
     if (!W) return;
     $("parc-root").classList.toggle("compact", compact);
+    $("parc-root").classList.toggle("dense", n > (compact ? 4 : 6));
+    var g = grille(n), c = g.c, r = g.r, k2 = c + r - 2;
+    var maxT = n === 1 ? (compact ? 340 : 500) : 470, mini = compact ? 150 : 180;
+    var T = Math.max(mini, Math.min(maxT, (W - 24) / (k2 * AX + 0.722)));
+    var largeur = (k2 * AX + 0.722) * T, PADT = 66;
+    var X0 = Math.max(12, (W - largeur) / 2) + (r - 1) * AX * T - 0.139 * T;
+    var Y0 = PADT - 0.1 * T;
+    var H = Math.max(Y0 + k2 * AY * T + 0.92 * T + 12, compact ? 300 : 480);
+    var dy = Math.max(0, (H - (Y0 + k2 * AY * T + 0.92 * T + 12)) / 2);
+    monde.style.width = Math.max(W, largeur + 24) + "px"; monde.style.height = H + "px"; sc.style.height = H + "px";
     GEO = [];
-    if (compact) {
-      monde.style.width = ""; monde.style.height = ""; sc.style.height = "";
-      monde.querySelectorAll(".ile").forEach(function (el) { el.style.left = el.style.top = el.style.width = el.style.zIndex = ""; el.classList.remove("petite"); });
-      monde.querySelectorAll(".ile-nom").forEach(function (b) {
-        var ile = monde.querySelector('.ile[data-i="' + b.dataset.ile + '"]'), pos = P.pos[ile.dataset.bat];
-        b.style.left = pos.pin[0] + "%"; b.style.top = pos.pin[1] + "%"; b.classList.remove("petite"); ile.appendChild(b);
-      });
-      return;
+    function pose(el, q) {
+      var x = X0 + (q.i - q.j) * AX * T, y = dy + Y0 + (q.i + q.j) * AY * T;
+      el.style.left = x + "px"; el.style.top = y + "px"; el.style.width = T + "px"; el.style.zIndex = 10 + q.i + q.j;
+      return { x: x, y: y, T: T };
     }
-    var couche = monde.querySelector(".parc-noms");
-    monde.querySelectorAll(".ile .ile-nom").forEach(function (b) { couche.appendChild(b); });
-    /* îles en rangées décalées (comme un archipel) : elles rapetissent jusqu'à 220 px, puis la scène s'allonge */
-    var PADT = 58, DX = 0.8, DY = 0.52, T, cols, rows;
-    var maxT = n === 1 ? 470 : 400, seuil = n <= 4 ? 250 : 230;
-    for (rows = 1; rows <= n; rows++) {
-      cols = Math.ceil(n / rows);
-      T = Math.min(maxT, (W - 24) / ((cols - 1) * DX + 1 + (rows > 1 ? DX / 2 : 0)));
-      if (T >= seuil) break;
-    }
-    if (T < 220) { T = 220; cols = Math.max(1, Math.floor(((W - 24) / T - 1 - DX / 2) / DX + 1)); rows = Math.ceil(n / cols); }
-    var hauteur = PADT + (rows - 1) * DY * T + T * 0.94;
-    var H = Math.max(hauteur, 520), dy = (H - hauteur) / 2;
-    monde.style.width = W + "px";
-    monde.style.height = H + "px";
-    sc.style.height = H + "px";
-    monde.querySelectorAll(".ile").forEach(function (el, idx) {
-      var j = Math.floor(idx / cols), i = idx % cols;
-      var dansRang = Math.min(cols, n - j * cols);
-      var larg = (dansRang - 1) * DX * T + T + (rows > 1 ? DX * T / 2 : 0);
-      var x = (W - larg) / 2 + i * DX * T + (j % 2 ? DX * T / 2 : 0), y = dy + PADT + j * DY * T;
-      el.style.left = x + "px"; el.style.top = y + "px"; el.style.width = T + "px";
-      el.style.zIndex = 10 + j;
-      el.classList.toggle("petite", T < 300);
-      GEO[idx] = { x: x, y: y, T: T };
+    monde.querySelectorAll(".ile[data-i]").forEach(function (el) {
+      var idx = +el.dataset.i, q = g.slots[idx]; GEO[idx] = pose(el, q);
       var nom = monde.querySelector('.ile-nom[data-ile="' + idx + '"]'), pos = P.pos[el.dataset.bat];
-      if (nom && pos) { nom.style.left = (x + T * pos.pin[0] / 100) + "px"; nom.style.top = (y + T * pos.pin[1] / 100) + "px"; nom.classList.toggle("petite", T < 300); }
+      if (nom && pos) { nom.style.left = (GEO[idx].x + T * pos.pin[0] / 100) + "px"; nom.style.top = (GEO[idx].y + T * pos.pin[1] / 100) + "px"; nom.classList.toggle("petite", T < 300 || n > 6); }
     });
+    var lib = monde.querySelectorAll(".ile-libre");
+    lib.forEach(function (el, k) { el.hidden = k >= g.libres.length; if (k < g.libres.length) pose(el, g.libres[k]); });
+    var aj = monde.querySelector(".ile-ajout");
+    if (aj) { aj.hidden = !g.libres.length; if (g.libres.length) { var q = g.libres[0], x = X0 + (q.i - q.j) * AX * T, y = dy + Y0 + (q.i + q.j) * AY * T; aj.style.left = (x + T * 0.5) + "px"; aj.style.top = (y + T * 0.6) + "px"; } }
+    var om = monde.querySelector(".parc-ombre");
+    if (om) { var cx = X0 + ((c - 1) - (r - 1)) / 2 * AX * T + 0.5 * T, by = dy + Y0 + k2 * AY * T + 0.88 * T; om.style.left = (cx - largeur * 0.42) + "px"; om.style.width = (largeur * 0.84) + "px"; om.style.top = (by - 0.06 * T) + "px"; om.style.height = (0.16 * T) + "px"; }
+    if (compact && largeur + 24 > W) sc.scrollLeft = (largeur + 24 - W) / 2;
   }
 
   function dessiner() {
     var monde = $("parc-monde"); if (!monde) return;
-    monde.innerHTML = LS.map(function (l, i) {
-      var ch = choixDe(l), pos = P.pos[ch.batiment];
-      var v = +l.vues30 || 0;
+    var g = grille(LS.length);
+    monde.innerHTML = '<div class="parc-ombre" aria-hidden="true"></div>' + LS.map(function (l, i) {
+      var ch = choixDe(l);
       return '<div class="ile" data-i="' + i + '" data-bat="' + ch.batiment + '">' +
-        '<button type="button" class="ile-hit" data-ile="' + i + '" aria-label="Entrer dans ' + esc(l.nom || l.id) + '">' +
-        '<img src="' + P.image(ch.decor, ch.batiment) + '" alt="" loading="' + (i < 9 ? "eager" : "lazy") + '" decoding="async" draggable="false"></button>' +
+        '<img src="' + P.image(ch.decor, ch.batiment) + '" alt="" loading="' + (i < 12 ? "eager" : "lazy") + '" decoding="async" draggable="false">' +
+        '<button type="button" class="ile-hit" data-ile="' + i + '" aria-label="Entrer dans ' + esc(l.nom || l.id) + '"></button>' +
         "</div>";
-    }).join("") + '<div class="parc-noms">' + LS.map(function (l, i) {
+    }).join("") + g.libres.map(function () {
+      return '<div class="ile ile-libre" aria-hidden="true"><img src="' + P.libre() + '" alt="" decoding="async" draggable="false"></div>';
+    }).join("") +
+      '<a class="ile-ajout" href="mailto:' + esc(C.email || "contact@carnetdhote.fr") + "?subject=" + encodeURIComponent("Ajouter un logement") + '">+ Ajouter un logement</a>' +
+      '<div class="parc-noms">' + LS.map(function (l, i) {
       var ch = choixDe(l), pos = P.pos[ch.batiment], v = +l.vues30 || 0;
       return '<button type="button" class="ile-nom" data-ile="' + i + '" style="left:' + pos.pin[0] + "%;top:" + pos.pin[1] + '%" tabindex="-1" aria-hidden="true">' +
         '<span class="ile-ic ic-' + ch.decor + '" aria-hidden="true">' + I("maison", "ico-s") + "</span>" +
@@ -155,13 +171,14 @@
     SEL = i;
     var root = $("parc-root"), monde = $("parc-monde"), sc = $("parc-scene");
     root.classList.add("zoom");
-    monde.querySelectorAll(".ile").forEach(function (el, k) { el.classList.toggle("autre", k !== i); el.classList.toggle("choisie", k === i); });
-    if (!COMPACT() && GEO[i]) {
+    if (COMPACT()) { var top = sc.getBoundingClientRect().top + window.scrollY - 70; window.scrollTo({ top: top, behavior: reduit && reduit.matches ? "auto" : "smooth" }); }
+    monde.querySelectorAll(".ile[data-i]").forEach(function (el) { var k = +el.dataset.i; el.classList.toggle("autre", k !== i); el.classList.toggle("choisie", k === i); });
+    if (GEO[i]) {
       var g = GEO[i], ch = choixDe(l), pos = P.pos[ch.batiment];
       var cx = g.x + g.T * pos.c[0] / 100, cy = g.y + g.T * pos.c[1] / 100;
-      var W = sc.clientWidth, H = sc.clientHeight;
-      var s = Math.min(2.2, Math.max(1.2, (H * 0.86) / g.T));
-      var tx = W * 0.3 - cx * s, ty = H * 0.52 - cy * s - sc.scrollTop * 0;
+      var W = sc.clientWidth, H = sc.clientHeight, compact = COMPACT();
+      var s = Math.min(2.6, Math.max(1.15, (H * (compact ? 0.62 : 0.82)) / g.T));
+      var tx = (compact ? W * 0.5 + sc.scrollLeft : W * 0.3) - cx * s, ty = (compact ? H * 0.42 : H * 0.52) - cy * s;
       monde.style.transform = "translate(" + tx.toFixed(0) + "px," + ty.toFixed(0) + "px) scale(" + s.toFixed(3) + ")";
     }
     fiche(l, i);
@@ -245,6 +262,14 @@
     if (t.id === "pf-save") { enregistrer(t); return; }
     if (SEL > -1 && t.closest && !t.closest("#parc-fiche") && !t.closest(".ile.choisie") && (t.closest("#parc-scene") || (COMPACT() && t.closest("#parc-root")))) sortir();
   });
+  function survol(e, on) {
+    var h = e.target.closest && e.target.closest(".ile-hit"); if (!h) return;
+    var nom = document.querySelector('.ile-nom[data-ile="' + h.dataset.ile + '"]'); if (nom) nom.classList.toggle("vu", on);
+  }
+  document.addEventListener("mouseover", function (e) { survol(e, true); });
+  document.addEventListener("mouseout", function (e) { survol(e, false); });
+  document.addEventListener("focusin", function (e) { survol(e, true); });
+  document.addEventListener("focusout", function (e) { survol(e, false); });
   document.addEventListener("change", function (e) { if (e.target.id === "pf-decor" || e.target.id === "pf-bat") apercu(); });
   document.addEventListener("keydown", function (e) { if (e.key === "Escape" && SEL > -1) sortir(); });
   if (!window.ResizeObserver) window.addEventListener("resize", function () {

@@ -1,5 +1,7 @@
 /* Espace client · « Mon parc » : îles 3D rendues à l'avance, zoom, fiche du logement. */
-.parc { position: relative; margin-bottom: 34px; }
+.parc { position: relative; margin-bottom: 34px; min-width: 0; }
+#parc, .es-panel[data-panel="accueil"] { min-width: 0; }
+.parc-scene { max-width: 100%; }
 .parc-head { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 18px 28px; margin-bottom: 8px; }
 .parc-titre .lead { margin-bottom: 0; }
 .parc-kpi { display: flex; gap: 10px; flex-wrap: wrap; }
@@ -17,13 +19,20 @@
   box-shadow: inset 0 0 0 1px rgba(60, 45, 25, .06); }
 .parc-monde { position: relative; transform-origin: 0 0; transition: transform .8s var(--ease); will-change: transform; }
 .ile { position: absolute; aspect-ratio: 1; transition: opacity .5s var(--ease), filter .5s var(--ease); }
-.ile::after { content: ""; position: absolute; left: 22%; right: 22%; bottom: 4%; height: 9%; border-radius: 50%; background: radial-gradient(ellipse at center, rgba(60, 45, 30, .26), rgba(60, 45, 30, 0) 70%); z-index: -1; }
+.ile > img { position: absolute; inset: 0; width: 100%; height: 100%; display: block; pointer-events: none; user-select: none; transition: filter .3s var(--ease); }
+.ile-libre img { width: 100%; height: 100%; display: block; }
+.ile-libre[hidden] { display: none; }
+.parc-ombre { position: absolute; border-radius: 50%; background: radial-gradient(ellipse at center, rgba(60, 45, 30, .3), rgba(60, 45, 30, 0) 70%); z-index: 1; pointer-events: none; }
+.ile-ajout { position: absolute; z-index: 150; transform: translate(-50%, -50%); background: rgba(255, 255, 255, .9); border-radius: 16px; padding: 10px 16px; font-weight: 600; font-size: 14px; color: #182B40 !important; text-decoration: none; white-space: nowrap; box-shadow: 0 10px 24px -16px rgba(24, 43, 64, .5); transition: opacity .3s var(--ease); }
+.ile-ajout:hover { background: #fff; }
+.ile-ajout[hidden] { display: none; }
+.parc.zoom .ile-ajout { opacity: 0; pointer-events: none; }
+.parc.zoom .ile-libre { opacity: .5; }
 .ile-hit { position: absolute; inset: 0; padding: 0; border: 0; background: none; cursor: pointer; display: block;
-  clip-path: polygon(50% 8%, 86% 40%, 86% 72%, 50% 91%, 14% 72%, 14% 40%); transition: transform .35s var(--ease); }
-.ile-hit img { width: 100%; height: 100%; display: block; user-select: none; -webkit-user-drag: none; }
-.ile-hit:hover { transform: translateY(-6px); }
+  clip-path: polygon(13.9% 61.6%, 35% 50.4%, 35% 8%, 70% 8%, 70% 53%, 86.1% 61.6%, 50% 80.7%); transition: transform .35s var(--ease); }
+.ile:has(.ile-hit:hover) > img { filter: brightness(1.05) saturate(1.06); }
 .ile-hit:focus-visible { outline: none; }
-.ile-hit:focus-visible img { filter: drop-shadow(0 0 0 #15304D) drop-shadow(0 0 6px rgba(21, 48, 77, .55)); }
+.ile:has(.ile-hit:focus-visible) > img { filter: drop-shadow(0 0 0 #15304D) drop-shadow(0 0 6px rgba(21, 48, 77, .55)); }
 .ile-nom { position: absolute; transform: translate(-50%, calc(-100% - 10px)); display: flex; align-items: center; gap: 8px; white-space: nowrap;
   background: rgba(255, 255, 255, .96); border: 0; border-radius: 15px; padding: 7px 12px 7px 7px; font: inherit; color: #182B40; text-align: left; cursor: pointer;
   box-shadow: 0 12px 26px -16px rgba(24, 43, 64, .55); transition: opacity .3s var(--ease); z-index: 2; }
@@ -44,9 +53,18 @@
 .ile-nom.petite { padding: 5px 10px 5px 5px; }
 .ile-nom.petite .ile-ic { width: 24px; height: 24px; border-radius: 8px; }
 
+.parc-liste { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+.pl-chip { position: relative; display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 5px 14px 5px 6px; border: 0; border-radius: 14px; background: #fff; font: inherit; font-size: 14px; font-weight: 600; color: #182B40; cursor: pointer; box-shadow: 0 0 0 1px rgba(60, 45, 25, .08), 0 10px 22px -18px rgba(24, 43, 64, .5); }
+.pl-chip .ile-ic { width: 30px; height: 30px; }
+.pl-chip:hover { box-shadow: 0 0 0 1px rgba(21, 48, 77, .3), 0 10px 22px -18px rgba(24, 43, 64, .5); }
+.parc.compact .parc-liste { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; padding-bottom: 4px; }
+.parc.compact .pl-chip { flex: 0 0 auto; }
+.parc.compact .ile-ajout { font-size: 12.5px; padding: 7px 11px; }
 /* ---------- zoom ---------- */
-.parc.zoom .ile.autre { opacity: .18; filter: saturate(.4); pointer-events: none; }
+.parc.zoom .ile.autre { opacity: .55; filter: saturate(.5); pointer-events: none; }
 .parc.zoom .ile-nom { opacity: 0; pointer-events: none; }
+.parc.dense .ile-nom { opacity: 0; pointer-events: none; }
+.parc.dense .ile-nom.vu { opacity: 1; }
 .parc.zoom .ile.choisie .ile-hit:hover { transform: none; }
 .parc.zoom .ile.choisie .ile-hit { cursor: default; }
 
@@ -69,19 +87,13 @@
 .pf-reg select { min-height: 44px; font-size: 16px; }
 .pf-note { margin: 10px 0 0 !important; font-size: 12.5px !important; }
 
-/* ---------- téléphone : un carrousel d'îles, fiche en bas ---------- */
-.parc.compact .parc-scene { min-height: 0; height: auto !important; border-radius: 22px; overflow: visible; background: none; box-shadow: none; }
-.parc.compact .parc-monde { display: flex; gap: 4px; overflow-x: auto; scroll-snap-type: x mandatory; padding: 26px 4px 8px; margin: 0 -4px; width: auto !important; height: auto !important; transform: none !important;
-  scrollbar-width: none; -webkit-overflow-scrolling: touch; border-radius: 22px; background: radial-gradient(ellipse 80% 70% at 50% 55%, #FFFFFF 0%, #F7F1E7 60%, #EEE5D6 100%); }
-.parc.compact .parc-monde::-webkit-scrollbar { display: none; }
-.parc.compact .ile { position: relative; flex: 0 0 min(82%, 340px); scroll-snap-align: center; }
-.parc.compact .ile:only-child { flex-basis: min(92%, 380px); margin: 0 auto; }
-.parc.compact .ile-nom { transform: translate(-50%, calc(-100% - 6px)) scale(.92); }
-.parc.compact.zoom .ile.autre { opacity: .35; }
-.parc.compact .parc-fiche { position: fixed; top: auto; left: 0; right: 0; bottom: 0; width: auto; max-height: 82vh; border-radius: 24px 24px 0 0; padding: 18px 18px calc(24px + env(safe-area-inset-bottom, 0px)); animation-name: pfup; }
-.parc.compact.zoom::after { content: ""; position: fixed; inset: 0; z-index: 99; background: rgba(15, 24, 36, .38); }
+/* ---------- téléphone : la même île (elle défile si elle est large), fiche en bas ---------- */
+.parc.compact .parc-scene { min-height: 0; border-radius: 22px; overflow-x: auto; overflow-y: hidden; scrollbar-width: none; }
+.parc.compact .parc-scene::-webkit-scrollbar { display: none; }
+.parc.compact .parc-fiche { position: fixed; top: auto; left: 0; right: 0; bottom: 0; width: auto; max-height: 62vh; border-radius: 24px 24px 0 0; padding: 18px 18px calc(24px + env(safe-area-inset-bottom, 0px)); animation-name: pfup; }
 @keyframes pfup { from { transform: translateY(40px); opacity: 0; } }
 @media (max-width: 759px) {
+  .es-shell { grid-template-columns: minmax(0, 1fr) !important; }
   .parc-kpi { width: 100%; }
   .pk { flex: 1 1 0; min-width: 0; padding: 11px 12px; }
   .pk b { font-size: 1.4rem; }
