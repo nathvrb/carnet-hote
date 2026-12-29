@@ -83,16 +83,16 @@ body { background: var(--ivoire); }
 .vx-arch img { width: 100%; height: 100%; object-fit: cover; }
 .vx-arch::after { content: ""; position: absolute; inset: 0; background: rgba(21, 48, 77, .1); }
 .vx-arch-line { position: absolute; left: calc(3% + 26px); top: -8px; width: 340px; height: 560px; border-radius: 170px 170px 18px 18px; border: 1px solid rgba(242, 168, 135, .65); transform: translateZ(-130px); }
-.vx-phone { position: absolute; left: 37%; top: 74px; width: 240px; height: 496px; border-radius: 40px; padding: 10px; background: #0D1B2B; box-shadow: 0 1.5px 0 rgba(255, 255, 255, .14) inset, 0 60px 80px -20px rgba(4, 10, 18, .7), 0 20px 30px -10px rgba(4, 10, 18, .4); transform: translateZ(60px) rotateY(-9deg) rotateZ(1.5deg); animation: vx-fl 7s ease-in-out infinite; }
+.vx-phone { position: absolute; left: 41%; top: 58px; width: 270px; height: 556px; border-radius: 44px; padding: 10px; background: #0D1B2B; box-shadow: 0 1.5px 0 rgba(255, 255, 255, .14) inset, 0 60px 80px -20px rgba(4, 10, 18, .7), 0 20px 30px -10px rgba(4, 10, 18, .4); transform: translateZ(60px) rotateY(-9deg) rotateZ(1.5deg); animation: vx-fl 7s ease-in-out infinite; }
 .vx-scr { position: relative; width: 100%; height: 100%; border-radius: 35px; overflow: hidden; background: var(--ivoire); }
 .vx-scr > img { width: 100%; height: 100%; object-fit: cover; object-position: top; }
 .vx-scr::after { content: ""; position: absolute; inset: 0; background: linear-gradient(115deg, rgba(255, 255, 255, .16), transparent 30%); pointer-events: none; }
 .vx-notch { position: absolute; top: 18px; left: 50%; width: 80px; height: 22px; margin-left: -40px; border-radius: 99px; background: #05090f; z-index: 3; }
 .vx-frag { position: absolute; border-radius: 16px; overflow: hidden; box-shadow: 0 30px 44px -14px rgba(4, 10, 18, .55); border: 1px solid rgba(255, 255, 255, .4); background: var(--papier); }
 .vx-frag img { width: 100%; height: auto; display: block; }
-.vx-f1 { left: -9%; bottom: 8%; width: 230px; transform: translateZ(130px); animation: vx-fl 8s ease-in-out -2s infinite; }
-.vx-f2 { right: -2%; top: -3%; width: 190px; transform: translateZ(120px); animation: vx-fl 7s ease-in-out -4s infinite; }
-.vx-f3 { right: 0; bottom: 6%; width: 176px; border-radius: 12px; transform: translateZ(150px); animation: vx-fl 6s ease-in-out -1s infinite; }
+.vx-f1 { left: -9%; bottom: 6%; width: 250px; transform: translateZ(130px); animation: vx-fl 8s ease-in-out -2s infinite; }
+.vx-f2 { right: -4%; top: 5%; width: 226px; transform: translateZ(120px); animation: vx-fl 7s ease-in-out -4s infinite; }
+.vx-f3 { right: 2%; bottom: 3%; width: 190px; border-radius: 12px; transform: translateZ(150px); animation: vx-fl 6s ease-in-out -1s infinite; }
 @keyframes vx-fl { 0%, 100% { translate: 0 0; } 50% { translate: 0 -10px; } }
 
 /* ---------- le livret : on fait défiler l'écran du téléphone, les textes suivent ---------- */
