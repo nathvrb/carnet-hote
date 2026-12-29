@@ -95,7 +95,8 @@
 .es-empty b { color: var(--ink); display: block; margin-bottom: 6px; font-family: var(--display); font-weight: 400; font-size: 1.3rem; }
 
 .es-account { max-width: 760px; }
-.es-account:not([open]) { gap: 0; }
+details.es-account:not([open]) { gap: 0; }
+form.es-account { gap: 16px; }
 .es-account summary { list-style: none; cursor: pointer; display: flex; align-items: baseline; gap: 12px; flex-wrap: wrap; }
 .es-account summary::-webkit-details-marker { display: none; }
 .es-account summary h2 { font-family: var(--display); font-weight: 400; font-size: 1.45rem; letter-spacing: -.01em; }
