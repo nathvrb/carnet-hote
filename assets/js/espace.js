@@ -145,6 +145,8 @@
       $("cards").innerHTML = ls.length ? ls.map(card).join("") : vide;
       $("stats-list").innerHTML = ls.length ? ls.map(function (l) { return statBloc(l); }).join("") : vide;
       $("affiche-list").innerHTML = ls.length ? ls.map(afficheBloc).join("") : vide;
+      $("questions-list").innerHTML = ls.length ? ls.map(questionsBloc).join("") : vide;
+      ls.forEach(function (l) { chargerQuestions(l); });
       accueil(ls); boutique(ls);
       panneau("accueil");
       show("tableau");
@@ -221,6 +223,33 @@
   document.addEventListener("click", function (e) {
     var b = e.target.closest("[data-copy]"); if (!b) return;
     window.cdhCopy(b.dataset.copy).then(function (ok) { toast(ok ? "Lien copié" : "Copie impossible : " + b.dataset.copy); });
+  });
+
+  /* Questions des voyageurs : celles sans réponse + compteur du mois */
+  function questionsBloc(l) {
+    return '<article class="es-box qs" data-qs="' + esc(l.id) + '"><h2>' + esc(l.nom || l.id) + '</h2><p class="meta qs-count">Chargement…</p><div class="qs-list"></div></article>';
+  }
+  var LANGUE = { fr: "français", en: "anglais", de: "allemand", it: "italien", es: "espagnol", nl: "néerlandais" };
+  function chargerQuestions(l) {
+    var box = document.querySelector('[data-qs="' + l.id + '"]'); if (!box || !K.questions) return;
+    K.questions(l.id).then(function (r) {
+      r = r || {}; var qs = r.sansReponse || [], mois = +r.mois || 0, plaf = +r.plafond || 300;
+      box.querySelector(".qs-count").textContent = mois + (mois > 1 ? " questions posées" : " question posée") + " ce mois-ci (" + plaf + " incluses par mois)";
+      var list = box.querySelector(".qs-list");
+      if (!qs.length) { list.innerHTML = '<p class="vues-empty">' + (mois ? "Le livret a répondu à toutes les questions. Bravo !" : "Les questions de vos voyageurs s'afficheront ici.") + "</p>"; return; }
+      list.innerHTML = '<p class="meta"><b>' + qs.length + (qs.length > 1 ? " questions sans réponse" : " question sans réponse") + "</b></p><ul class=\"qs-ul\">" + qs.map(function (q) {
+        var d = new Date(q.le);
+        return '<li data-q="' + (+q.id) + '"><span class="qs-txt">« ' + esc(q.question) + ' »</span><small>' + esc(d.toLocaleDateString("fr-FR", { day: "numeric", month: "short" })) + (q.langue && q.langue.slice(0, 2) !== "fr" ? " · en " + esc(LANGUE[q.langue.slice(0, 2)] || q.langue) : "") + '</small><button class="btn tiny" type="button" data-qok="' + (+q.id) + '">C\'est réglé</button></li>';
+      }).join("") + '</ul><div class="actions"><a class="btn primary" href="console.html?compte#' + esc(l.id) + '">' + I("crayon", "ico-s") + "Compléter mon livret</a></div>";
+    }, function () { box.querySelector(".qs-count").textContent = "Questions indisponibles pour le moment."; });
+  }
+  document.addEventListener("click", function (e) {
+    var b = e.target.closest("[data-qok]"); if (!b) return;
+    b.disabled = true;
+    K.questionTraitee(+b.dataset.qok).then(function () {
+      var li = b.closest("li"), ul = li.parentNode; li.remove(); toast("Question marquée comme réglée");
+      if (!ul.children.length) { var box = ul.closest("[data-qs]"); if (box) box.querySelector(".qs-list").innerHTML = '<p class="vues-empty">Le livret a répondu à toutes les questions. Bravo !</p>'; }
+    }, function () { b.disabled = false; toast("Impossible pour le moment, réessayez"); });
   });
 
   /* Ouvertures par jour : 30 barres, survol ou appui pour le détail */

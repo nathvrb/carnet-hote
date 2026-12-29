@@ -209,6 +209,8 @@
     versions: function (id) { return rpc("cdh_versions", { p_id: id }); },
     version: function (vid) { return rpc("cdh_version", { p_version: vid }); },
     stats: function (id) { return rpc("cdh_stats", { p_id: id }); },
+    questions: function (id) { return rpc("cdh_questions", { p_id: id }); },
+    questionTraitee: function (qid) { return rpc("cdh_question_traitee", { p_question: qid }); },
 
     /* Photos : envoie l'image (déjà réduite) dans photos/<livret>/… et renvoie son adresse publique */
     envoyerPhoto: function (livretId, blob, nom) {

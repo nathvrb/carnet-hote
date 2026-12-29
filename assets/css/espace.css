@@ -240,3 +240,11 @@
 @media (max-width: 860px) { .shop { grid-template-columns: 1fr; } .shop-prev { position: static; max-width: 260px; margin: 0 auto; } }
 
 .help .es-box { min-width: 0; }
+
+/* Questions des voyageurs */
+.qs h2 { margin: 0 0 4px; }
+.qs-ul { list-style: none; margin: 8px 0 14px; padding: 0; display: grid; gap: 8px; }
+.qs-ul li { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 2px 12px; align-items: center; padding: 10px 12px; border-radius: 12px; background: color-mix(in oklab, var(--peche, #F2A887) 10%, transparent); }
+.qs-txt { font-weight: 600; overflow-wrap: anywhere; }
+.qs-ul small { grid-column: 1; color: var(--gris, #5B5045); }
+.qs-ul .btn { grid-column: 2; grid-row: 1 / span 2; }

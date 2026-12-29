@@ -228,7 +228,7 @@
       } else if (el.dataset.ph0 !== " ") el.placeholder = el.dataset.ph0;
       else el.removeAttribute("placeholder");
       el.disabled = en && !tr;
-      if (el.type === "checkbox") el.checked = !!v;
+      if (el.type === "checkbox") el.checked = el.dataset.defaut ? v !== false : !!v;
       else if (el.type === "radio") el.checked = el.value === (v || "info");
       else if (el.dataset.lines) el.value = (v || []).join("\n");
       else if (el.dataset.geo) { el.value = geoStr(v); el.removeAttribute("aria-invalid"); }
