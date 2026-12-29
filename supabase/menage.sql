@@ -218,7 +218,9 @@ begin
     'nbTaches', jsonb_array_length(p.coches), 'nbPreuves', coalesce(array_length(p.preuves, 1), 0),
     'signalements', coalesce((select jsonb_agg(jsonb_build_object('type', s.type, 'texte', s.texte, 'photo', s.photo is not null))
                                 from cdh.signalements s where s.passage_id = p.id), '[]'::jsonb),
-    'emails', coalesce((select jsonb_agg(u.email) from cdh.acces a join auth.users u on u.id = a.user_id where a.livret_id = p.livret_id), '[]'::jsonb))
+    -- l'hôte (comptes reliés au livret) ; à défaut, l'administrateur
+    'emails', coalesce((select jsonb_agg(u.email) from cdh.acces a join auth.users u on u.id = a.user_id where a.livret_id = p.livret_id),
+                       (select jsonb_agg(u.email) from cdh.admins ad join auth.users u on u.id = ad.user_id), '[]'::jsonb))
   from cdh.passages p join cdh.livrets l on l.id = p.livret_id left join cdh.menage m on m.livret_id = p.livret_id
   where p.id = p_passage);
 end $$;
