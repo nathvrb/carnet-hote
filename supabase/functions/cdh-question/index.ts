@@ -58,6 +58,25 @@ async function livretDemo(id: string) {
   return demosCache[id] ?? null;
 }
 
+// Devine la langue de la question à partir de mots courants (sinon : langue du livret affiché)
+const MOTS: Record<string, string[]> = {
+  fr: ["le", "la", "les", "est", "où", "ou", "quel", "quelle", "comment", "je", "on", "pour", "une", "des", "du", "y", "il", "puis", "faut", "se", "pas", "à", "t", "vous", "avez", "dans", "sur", "ce", "nous", "mon", "peut", "puis-je"],
+  en: ["the", "where", "what", "how", "is", "can", "i", "do", "to", "a", "there", "my", "we", "buy", "some", "for", "you", "it", "are", "when"],
+  de: ["der", "die", "das", "wo", "wie", "ist", "ich", "kann", "gibt", "es", "ein", "eine", "und", "wir", "um", "uhr", "mit", "zum"],
+  it: ["il", "dove", "come", "è", "posso", "c'è", "che", "per", "una", "un", "di", "sono", "quando", "dov'è"],
+  es: ["el", "dónde", "donde", "cómo", "como", "es", "puedo", "hay", "una", "un", "de", "para", "qué", "que", "cuándo"],
+  nl: ["de", "het", "waar", "hoe", "is", "ik", "kan", "er", "een", "wat", "wanneer", "we", "voor", "zijn"],
+};
+function devinerLangue(q: string, defaut: string) {
+  const mots = q.toLowerCase().replace(/[^\p{L}' ]/gu, " ").split(/\s+/).filter(Boolean);
+  let best = "", score = 0, second = 0;
+  for (const [l, liste] of Object.entries(MOTS)) {
+    const n = mots.filter((m) => liste.includes(m)).length;
+    if (n > score) { second = score; score = n; best = l; } else if (n > second) second = n;
+  }
+  return score >= 1 && score > second ? best : defaut;
+}
+
 // Garde le texte utile du livret, sans photos, coordonnées ni traductions
 const RETIRER = new Set(["theme", "geo", "photo", "photos", "wiki", "requete", "depot", "credits", "en", "de", "it", "es", "nl", "demo", "avisLien", "majLe", "annonce"]);
 function compact(v: unknown): unknown {
@@ -114,7 +133,7 @@ Deno.serve(async (req) => {
         response_format: { type: "json_object" },
         messages: [
           { role: "system", content: CONSIGNES },
-          { role: "user", content: `LIVRET (JSON, en français) :\n${JSON.stringify(compact(livret))}\n\nLangue de secours (seulement si la langue de la question est impossible à reconnaître) : ${LANGUES[langue.slice(0, 2)] ?? "français"}\nQUESTION DU VOYAGEUR : ${question}` },
+          { role: "user", content: `LIVRET (JSON, en français) :\n${JSON.stringify(compact(livret))}\n\nQUESTION DU VOYAGEUR : ${question}\n\nIMPORTANT : écris "reponse" en ${LANGUES[devinerLangue(question, langue.slice(0, 2))] ?? "français"}.` },
         ],
       }),
     });
