@@ -114,17 +114,18 @@
     var T, largeur, PADT = 66, X0, Y0, H, dy, gauche = 12, Wu = W - 24;
     if (plein) {
       /* pleine page : l'île occupe la place à droite du titre, à la hauteur de l'écran */
-      H = sc.clientHeight; gauche = W > 1180 ? 410 : 380; Wu = W - gauche - 40; PADT = 70;
+      H = sc.clientHeight; gauche = W > 1300 ? 500 : 450; Wu = W - gauche - 40; PADT = 70;
       T = Math.max(170, Math.min(n === 1 ? 600 : 680, Wu / (k2 * AX + 0.722), (H - PADT - 30) / (k2 * AY + 0.95)));
     } else {
       var maxT = n === 1 ? (compact ? 340 : 500) : 470, mini = compact ? 150 : 180;
+      if (compact) PADT = n > 4 ? 22 : 46;
       T = Math.max(mini, Math.min(maxT, Wu / (k2 * AX + 0.722)));
     }
     largeur = (k2 * AX + 0.722) * T;
     X0 = gauche + Math.max(0, (Wu - largeur) / 2) + (r - 1) * AX * T - 0.139 * T;
     Y0 = PADT - 0.1 * T;
     var haut = Y0 + k2 * AY * T + 0.92 * T + 12;
-    if (!plein) H = Math.max(haut, compact ? 300 : 480);
+    if (!plein) H = Math.max(haut, compact ? 240 : 480);
     dy = Math.max(0, (H - haut) / 2);
     monde.style.width = Math.max(W, gauche + largeur + 24) + "px"; monde.style.height = H + "px";
     if (!plein) sc.style.height = H + "px"; else sc.style.height = "";
@@ -137,7 +138,7 @@
     monde.querySelectorAll(".ile[data-i]").forEach(function (el) {
       var idx = +el.dataset.i, q = g.slots[idx]; GEO[idx] = pose(el, q);
       var nom = monde.querySelector('.ile-nom[data-ile="' + idx + '"]'), pos = P.pos[el.dataset.bat];
-      if (nom && pos) { nom.style.left = (GEO[idx].x + T * pos.pin[0] / 100) + "px"; nom.style.top = (GEO[idx].y + T * pos.pin[1] / 100) + "px"; nom.classList.toggle("petite", T < 300 || n > 6); }
+      if (nom && pos) { nom.style.left = (GEO[idx].x + T * pos.pin[0] / 100) + "px"; nom.style.top = (GEO[idx].y + T * pos.pin[1] / 100) + "px"; nom.classList.toggle("petite", T < 300 || n > 6 || compact); }
     });
     var lib = monde.querySelectorAll(".ile-libre");
     lib.forEach(function (el, k) { el.hidden = k >= g.libres.length; if (k < g.libres.length) pose(el, g.libres[k]); });
