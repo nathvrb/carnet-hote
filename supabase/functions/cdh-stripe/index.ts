@@ -76,6 +76,15 @@ Deno.serve(async (req) => {
   const o = ev?.data?.object ?? {};
   try {
     if (ev.type === "checkout.session.completed") {
+      if (o.metadata?.type === "acompte") {   // acompte de création (fonction cdh-acompte) : on te prévient, rien d'autre à faire
+        const m = o.metadata, mail = o.customer_details?.email ?? o.customer_email ?? "";
+        if (o.payment_status === "paid") await prevenir(`Acompte reçu : ${m.formule}${Number(m.livrets) > 1 ? " × " + m.livrets : ""}, ${m.acompte} €`, [
+          `Acompte de ${m.acompte} € payé (création ${m.creation} €, solde ${m.solde} € après les 14 jours d'essai).`,
+          `Formule ${m.formule} · ${m.hebergement} · ${m.livrets} livret(s) · forfait ${m.forfait || "?"} (${m.facturation || "?"}).`,
+          mail ? `Client : ${mail}` : "", `Référence de paiement : ${o.id}`, "Le questionnaire arrive par Formspree avec cette référence.",
+        ].filter(Boolean));
+        return new Response("acompte noté", { status: 200 });
+      }
       const id = String(o.client_reference_id ?? "").trim();
       if (!id) return new Response("ignoré : pas de logement", { status: 200 });   // un autre paiement (livret, etc.)
       const lien = secret("STRIPE_PAYMENT_LINK_MENAGE");

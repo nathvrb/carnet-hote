@@ -1023,6 +1023,7 @@
     var montant = fo ? (Math.round(fo.prix * T0.acompte * 100) / 100).toLocaleString("fr-FR", { minimumFractionDigits: 2 }) + " €" : "";
     var g = $("#q-gate"), btns = $("#q-gate-btns"), st = $("#q-gate-status");
     st.hidden = true; $("#q-gate-note").hidden = false; $("#q-gate-back").parentNode.hidden = false;
+    function manuel() {
     if (dv.simple === false || !url) {
       $("#q-gate-h").textContent = "Votre devis personnalisé";
       $("#q-gate-lead").textContent = "Votre devis comporte plusieurs logements ou des options : le montant de l'acompte est précis à votre situation. Envoyez votre questionnaire : nous vous répondons sous 24 h avec le lien de paiement exact, et la création de votre livret démarre dès l'acompte réglé.";
@@ -1034,6 +1035,22 @@
       btns.innerHTML = '<a class="btn peche" id="q-gate-pay" href="' + url + '" target="_blank" rel="noopener">Régler l\'acompte Confort : '.replace("Confort", fo ? fo.nom : "Confort") + montant + "</a>";
       $("#q-gate-pay").addEventListener("click", function () { attente = true; st.hidden = false; st.textContent = "En attente de votre paiement… Gardez cette page ouverte."; });
     }
+    }
+    /* Acompte automatique : le serveur recalcule le devis et ouvre le paiement au montant exact (même pour un devis personnalisé) */
+    function payer(url2, mt, nom) {
+      $("#q-gate-h").textContent = "Réglez l'acompte de " + mt;
+      $("#q-gate-lead").textContent = "Réglez l'acompte de 50 % pour envoyer votre questionnaire et lancer la création de votre livret. Le paiement se fait par carte, de façon sécurisée par Stripe, dans un nouvel onglet. Gardez cette page ouverte : votre questionnaire et vos photos partent automatiquement dès que le paiement est reçu.";
+      btns.innerHTML = '<a class="btn peche" id="q-gate-pay" href="' + url2 + '" target="_blank" rel="noopener">Régler l\'acompte ' + nom + " : " + mt + "</a>";
+      $("#q-gate-pay").addEventListener("click", function () { attente = true; st.hidden = false; st.textContent = "En attente de votre paiement… Gardez cette page ouverte."; });
+    }
+    if (C.acompteApi && dv.etat) {
+      $("#q-gate-h").textContent = "Préparation de votre paiement…"; $("#q-gate-lead").textContent = "Un instant, nous calculons le montant exact de votre acompte."; btns.innerHTML = "";
+      var ctl = window.AbortController ? new AbortController() : null, tm = setTimeout(function () { if (ctl) ctl.abort(); }, 12000);
+      fetch(C.acompteApi, { method: "POST", headers: { "Content-Type": "application/json", apikey: C.supabaseCle || "" }, body: JSON.stringify({ etat: dv.etat, email: val("email") || "" }), signal: ctl ? ctl.signal : undefined })
+        .then(function (r) { return r.json().then(function (j) { if (!r.ok || !j.url) throw new Error("acompte"); return j; }); })
+        .then(function (j) { clearTimeout(tm); payer(j.url, j.acompte.toLocaleString("fr-FR", { minimumFractionDigits: 2 }) + " €", ((T0.formules || {})[dv.etat.formule] || {}).nom || "Confort"); })
+        .catch(function () { clearTimeout(tm); manuel(); });
+    } else manuel();
     document.querySelector(".q-layout").style.display = "none"; g.hidden = false; window.scrollTo({ top: 0 });
   }
   $("#q-gate-back").addEventListener("click", function () { attente = false; $("#q-gate").hidden = true; document.querySelector(".q-layout").style.display = ""; });

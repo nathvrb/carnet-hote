@@ -41,6 +41,8 @@ window.CDH_CONFIG = {
   mentionTVA: "TVA non applicable, art. 293 B du CGI",
   validiteDevisJours: 30,
   // Paiement par carte (Stripe, liens de paiement créés dans le tableau de bord Stripe)
+  // Acompte automatique : fonction Supabase qui recalcule le devis et ouvre le paiement Stripe au montant exact
+  acompteApi: "https://banisbeqqzdodnrxnast.supabase.co/functions/v1/cdh-acompte",
   paiement: {
     acompteConfort: "https://buy.stripe.com/dRmfZif9F4Ne4Rx7UGfAc00",   // 24,50 €
     acomptePremium: "https://buy.stripe.com/5kQdRa2mTcfG0Bh2AmfAc01",   // 49,50 €
