@@ -155,7 +155,7 @@ form.es-account { gap: 16px; }
 }
 
 /* ---------- version plus claire et plus complète ---------- */
-.espace { background: linear-gradient(180deg, #FBF8F2 0%, #F4EFE6 100%); }
+.espace { background: linear-gradient(180deg, #FBF8F2 0%, #FBF6F0 100%); }
 .es-nav { background: #fff; border-color: #E6DECF; box-shadow: 0 20px 40px -32px rgba(60, 45, 25, .35); padding: 12px; }
 .es-nav button { color: #4B463E; }
 .es-nav button:hover { background: #F6F1E7; }
