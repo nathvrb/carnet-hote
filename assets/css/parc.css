@@ -14,9 +14,8 @@
 .pk-l .pk-ic { background: #DDEFE3; color: #2F6B45; }
 
 /* ---------- la scène ---------- */
-.parc-scene { position: relative; overflow: hidden; overflow-x: auto; border-radius: 28px; min-height: 520px; margin-top: 18px;
-  background: radial-gradient(ellipse 70% 62% at 50% 56%, #FFFFFF 0%, #F7F1E7 55%, #EEE5D6 100%);
-  box-shadow: inset 0 0 0 1px rgba(60, 45, 25, .06); }
+.parc-scene { position: relative; overflow: hidden; overflow-x: auto; min-height: 420px; margin-top: 10px;
+  background: radial-gradient(ellipse 55% 50% at 50% 55%, rgba(255, 255, 255, .8) 0%, rgba(255, 255, 255, 0) 70%); }
 .parc-monde { position: relative; transform-origin: 0 0; transition: transform .8s var(--ease); will-change: transform; }
 .ile { position: absolute; aspect-ratio: 1; transition: opacity .5s var(--ease), filter .5s var(--ease); }
 .ile > img { position: absolute; inset: 0; width: 100%; height: 100%; display: block; pointer-events: none; user-select: none; transition: filter .3s var(--ease); }
@@ -108,3 +107,47 @@
 :root[data-theme="dark"] .pk, :root[data-theme="dark"] .parc-fiche { background: var(--surface); }
 :root[data-theme="dark"] .pk b { color: var(--ink); }
 .tiles-2 { margin-top: 4px; }
+
+/* ---------- ordinateur : menu en haut, intégré à l'en-tête ---------- */
+.es-nav .l-court { display: none; }
+body.es-haut .espace, body.es-haut { background: #F4EFE6; }
+body.es-haut .cbar { background: color-mix(in srgb, #F4EFE6 88%, transparent); border-bottom: 0; min-height: 72px; flex-wrap: nowrap; gap: 22px; }
+body.es-haut .cbar .es-nav { position: static; display: flex; flex-wrap: nowrap; gap: 2px; padding: 0; margin: 0; background: none; border: 0; box-shadow: none; overflow-x: auto; scrollbar-width: none; min-width: 0; }
+body.es-haut .cbar .es-nav::-webkit-scrollbar { display: none; }
+body.es-haut .cbar .es-nav[hidden] { display: none; }
+body.es-haut .cbar .es-nav button { width: auto; flex: none; min-height: 40px; padding: 0 14px; border-radius: 20px; font-size: 14.5px; white-space: nowrap; color: #182B40; background: none; box-shadow: none; gap: 0; }
+body.es-haut .cbar .es-nav button:hover { background: rgba(24, 43, 64, .07); }
+body.es-haut .cbar .es-nav button[aria-current="page"] { background: #182B40; color: #F4EFE6; box-shadow: none; }
+body.es-haut .cbar .es-nav [data-ic], body.es-haut .cbar .es-nav .ico-s { display: none; }
+body.es-haut .cbar .es-nav .l-long { display: none; }
+body.es-haut .cbar .es-nav .l-court { display: inline; }
+body.es-haut .es-shell { display: block; }
+body.es-haut .logo .tag { display: none; }
+body.es-haut #logout { border-radius: 20px; min-height: 40px; }
+@media (max-width: 1480px) { body.es-haut .who-mail { display: none; } }
+
+/* arrondis, comme la maquette */
+body.es-haut .tile, body.es-haut .es-box, body.es-haut .todo-i, .espace .lcard { border-radius: 20px; }
+.espace .tile, .espace .es-box, .espace .todo-i { border-radius: 18px; border-top-width: 1px; }
+
+/* ---------- « Mon parc » en pleine page ---------- */
+body.es-pleine .es-main { width: 100%; padding: 0 0 70px; }
+body.es-pleine .es-content { position: relative; }
+body.es-pleine .parc { height: calc(100vh - 72px); min-height: 620px; margin: 0 0 36px; }
+body.es-pleine .parc-head { position: absolute; z-index: 6; left: 40px; top: 26px; width: 340px; display: block; margin: 0; transition: opacity .4s var(--ease); }
+body.es-pleine .parc-head h1 { font-size: 3.3rem; }
+body.es-pleine .parc-titre .lead { margin-bottom: 20px; font-size: 15px; }
+body.es-pleine .parc-kpi { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
+body.es-pleine .pk { min-width: 0; border-radius: 20px; }
+body.es-pleine .parc-scene { position: absolute; inset: 0; margin: 0; height: auto !important; min-height: 0; overflow: hidden;
+  background: radial-gradient(ellipse 48% 52% at 62% 56%, rgba(255, 255, 255, .85) 0%, rgba(255, 255, 255, 0) 72%); }
+body.es-pleine .parc-liste { position: absolute; z-index: 6; left: 40px; bottom: 26px; width: 350px; margin: 0; gap: 6px; max-height: calc(100% - 470px); overflow-y: auto; align-content: flex-end; scrollbar-width: thin; padding: 2px; transition: opacity .4s var(--ease); }
+body.es-pleine .pl-chip { min-height: 40px; font-size: 13.5px; padding: 4px 12px 4px 5px; }
+body.es-pleine .pl-chip .ile-ic { width: 28px; height: 28px; }
+body.es-pleine .pl-chip .ile-badge { top: -5px; right: -5px; }
+body.es-pleine .parc.zoom .parc-head, body.es-pleine .parc.zoom .parc-liste { opacity: 0; pointer-events: none; }
+body.es-pleine .parc-fiche { top: 22px; right: 32px; bottom: 22px; width: 400px; border-radius: 26px; }
+body.es-pleine [data-panel="accueil"] > :not(#parc), body.es-pleine #t-msg { max-width: 1160px; margin-left: auto; margin-right: auto; padding-left: 40px; padding-right: 40px; box-sizing: border-box; }
+body.es-pleine [data-panel="accueil"] > .es-h2 { margin-top: 34px !important; }
+body.es-pleine .es-admin { position: absolute; z-index: 7; right: 40px; top: calc(max(620px, 100vh - 72px) - 70px); margin: 0; }
+body.es-pleine .es-admin:has(~ .es-panel .parc.zoom) { display: none; }

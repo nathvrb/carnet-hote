@@ -62,7 +62,8 @@
     completer();
     var sc = $("parc-scene"), larg = 0;
     if (window.ResizeObserver && sc) new ResizeObserver(function () {
-      if (sc.clientWidth === larg) return; larg = sc.clientWidth;
+      var cle = sc.clientWidth + "x" + (document.body.classList.contains("es-pleine") ? sc.clientHeight : 0);
+      if (cle === larg) return; larg = cle;
       var s = SEL; placer(); if (s > -1) entrer(s);
     }).observe(sc);
   };
@@ -109,15 +110,24 @@
     if (!W) return;
     $("parc-root").classList.toggle("compact", compact);
     $("parc-root").classList.toggle("dense", n > (compact ? 4 : 6));
-    var g = grille(n), c = g.c, r = g.r, k2 = c + r - 2;
-    var maxT = n === 1 ? (compact ? 340 : 500) : 470, mini = compact ? 150 : 180;
-    var T = Math.max(mini, Math.min(maxT, (W - 24) / (k2 * AX + 0.722)));
-    var largeur = (k2 * AX + 0.722) * T, PADT = 66;
-    var X0 = Math.max(12, (W - largeur) / 2) + (r - 1) * AX * T - 0.139 * T;
-    var Y0 = PADT - 0.1 * T;
-    var H = Math.max(Y0 + k2 * AY * T + 0.92 * T + 12, compact ? 300 : 480);
-    var dy = Math.max(0, (H - (Y0 + k2 * AY * T + 0.92 * T + 12)) / 2);
-    monde.style.width = Math.max(W, largeur + 24) + "px"; monde.style.height = H + "px"; sc.style.height = H + "px";
+    var g = grille(n), c = g.c, r = g.r, k2 = c + r - 2, plein = document.body.classList.contains("es-pleine");
+    var T, largeur, PADT = 66, X0, Y0, H, dy, gauche = 12, Wu = W - 24;
+    if (plein) {
+      /* pleine page : l'île occupe la place à droite du titre, à la hauteur de l'écran */
+      H = sc.clientHeight; gauche = W > 1180 ? 410 : 380; Wu = W - gauche - 40; PADT = 70;
+      T = Math.max(170, Math.min(n === 1 ? 600 : 680, Wu / (k2 * AX + 0.722), (H - PADT - 30) / (k2 * AY + 0.95)));
+    } else {
+      var maxT = n === 1 ? (compact ? 340 : 500) : 470, mini = compact ? 150 : 180;
+      T = Math.max(mini, Math.min(maxT, Wu / (k2 * AX + 0.722)));
+    }
+    largeur = (k2 * AX + 0.722) * T;
+    X0 = gauche + Math.max(0, (Wu - largeur) / 2) + (r - 1) * AX * T - 0.139 * T;
+    Y0 = PADT - 0.1 * T;
+    var haut = Y0 + k2 * AY * T + 0.92 * T + 12;
+    if (!plein) H = Math.max(haut, compact ? 300 : 480);
+    dy = Math.max(0, (H - haut) / 2);
+    monde.style.width = Math.max(W, gauche + largeur + 24) + "px"; monde.style.height = H + "px";
+    if (!plein) sc.style.height = H + "px"; else sc.style.height = "";
     GEO = [];
     function pose(el, q) {
       var x = X0 + (q.i - q.j) * AX * T, y = dy + Y0 + (q.i + q.j) * AY * T;
@@ -178,7 +188,9 @@
       var cx = g.x + g.T * pos.c[0] / 100, cy = g.y + g.T * pos.c[1] / 100;
       var W = sc.clientWidth, H = sc.clientHeight, compact = COMPACT();
       var s = Math.min(2.6, Math.max(1.15, (H * (compact ? 0.62 : 0.82)) / g.T));
-      var tx = (compact ? W * 0.5 + sc.scrollLeft : W * 0.3) - cx * s, ty = (compact ? H * 0.42 : H * 0.52) - cy * s;
+      var plein = document.body.classList.contains("es-pleine");
+      if (plein) s = Math.min(2.4, Math.max(1.15, (H * 0.7) / g.T));
+      var tx = (compact ? W * 0.5 + sc.scrollLeft : plein ? (W - 420) * 0.5 : W * 0.3) - cx * s, ty = (compact ? H * 0.42 : H * 0.52) - cy * s;
       monde.style.transform = "translate(" + tx.toFixed(0) + "px," + ty.toFixed(0) + "px) scale(" + s.toFixed(3) + ")";
     }
     fiche(l, i);
@@ -262,6 +274,38 @@
     if (t.id === "pf-save") { enregistrer(t); return; }
     if (SEL > -1 && t.closest && !t.closest("#parc-fiche") && !t.closest(".ile.choisie") && (t.closest("#parc-scene") || (COMPACT() && t.closest("#parc-root")))) sortir();
   });
+  /* ------------------------------------------------ menu en haut et pleine page (ordinateur) */
+  var nav = $("es-nav"), cbar = $("cbar"), chez = nav && nav.parentNode, apres = nav && nav.nextSibling;
+  var mqHaut = window.matchMedia("(min-width: 861px)");
+  var COURT = { accueil: "Mon parc", livrets: "Livrets", stats: "Statistiques", questions: "Questions", menage: "Ménage", affiche: "QR code", boutique: "Boutique", aide: "Aide", compte: "Mon compte" };
+  if (nav) nav.querySelectorAll("[data-sp]").forEach(function (b) {
+    var t = b.lastChild; if (!t || t.nodeType !== 3) return;
+    var long = document.createElement("span"); long.className = "l-long"; long.textContent = t.textContent;
+    var court = document.createElement("span"); court.className = "l-court"; court.textContent = COURT[b.dataset.sp] || t.textContent;
+    b.replaceChild(long, t); b.appendChild(court);
+  });
+  function majVue() {
+    if (!nav) return;
+    var tab = document.querySelector('[data-view="tableau"]'), vis = !!(tab && !tab.hidden);
+    var acc = document.querySelector('[data-panel="accueil"]');
+    if (nav.parentNode === cbar) { if (nav.hidden === vis) nav.hidden = !vis; }
+    var plein = mqHaut.matches && vis && !!acc && !acc.hidden;
+    if (plein !== document.body.classList.contains("es-pleine")) {
+      document.body.classList.toggle("es-pleine", plein);
+      requestAnimationFrame(function () { var s = SEL; placer(); if (s > -1) entrer(s); });
+    }
+  }
+  function placerNav() {
+    if (!nav || !cbar) return;
+    document.body.classList.toggle("es-haut", mqHaut.matches);
+    if (mqHaut.matches) { if (nav.parentNode !== cbar) cbar.insertBefore(nav, $("who")); }
+    else if (nav.parentNode !== chez) { chez.insertBefore(nav, apres); nav.hidden = false; }
+    majVue();
+  }
+  if ($("main")) new MutationObserver(majVue).observe($("main"), { attributes: true, subtree: true, attributeFilter: ["hidden"] });
+  if (mqHaut.addEventListener) mqHaut.addEventListener("change", placerNav); else if (mqHaut.addListener) mqHaut.addListener(placerNav);
+  placerNav();
+
   function survol(e, on) {
     var h = e.target.closest && e.target.closest(".ile-hit"); if (!h) return;
     var nom = document.querySelector('.ile-nom[data-ile="' + h.dataset.ile + '"]'); if (nom) nom.classList.toggle("vu", on);
