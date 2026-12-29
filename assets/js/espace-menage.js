@@ -40,7 +40,7 @@
     var h = ['<h2>' + esc(l.nom || l.id) + "</h2>"];
     if (!E.actif) {
       var pay = (C.paiement || {}).menage;
-      h.push('<p class="mnx-off">' + I("info", "ico-s") + " L'option n'est pas encore active pour ce logement. Vous pouvez déjà préparer le livret ménage : le lien fonctionnera dès l'activation.</p>" +
+      h.push('<p class="mnx-off">' + I("info", "ico-s") + " L'option n'est pas encore active pour ce logement. Vous pouvez déjà préparer le livret ménage : le lien fonctionnera dès l'activation. Le paiement l'active automatiquement en quelques secondes : rechargez ensuite cette page.</p>" +
         '<div class="actions">' + (pay ? '<a class="btn primary" href="' + esc(pay + (pay.indexOf("?") < 0 ? "?" : "&") + "client_reference_id=" + encodeURIComponent(l.id) + (K.email && K.email() ? "&prefilled_email=" + encodeURIComponent(K.email()) : "")) + '" target="_blank" rel="noopener">Activer l\'option (3 €/mois)</a>' : '<a class="btn primary" href="mailto:' + esc(C.email || "contact@carnetdhote.fr") + "?subject=" + encodeURIComponent("Option ménage et linge : " + (l.nom || l.id)) + '">Demander l\'activation (3 €/mois)</a>') + "</div>");
     }
     if (admin) h.push('<label class="switch"><input type="checkbox" data-act' + (E.actif ? " checked" : "") + '><span class="sw"></span>Option active (administrateur)</label>');
