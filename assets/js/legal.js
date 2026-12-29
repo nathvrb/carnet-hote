@@ -42,6 +42,7 @@
   if (o && T) {
     var ls = [
       [T.options.langue.label, eur(T.options.langue.prix) + " par livret"],
+      [T.options.menage.label, eur(T.options.menage.mensuel) + " par mois et par logement"],
       [T.variante.label + " (hôtels et maisons d'hôtes)", eur(T.variante.prix) + " par type de chambre"],
       ["Modification faite par nos soins, à l'unité (forfait Autonomie)", eur(T.modificationPonctuelle)],
       [T.livraison.label + " (" + T.livraison.pays.join(", ") + ")", eur(T.livraison.prix) + " par commande"]

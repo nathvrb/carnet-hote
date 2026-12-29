@@ -96,7 +96,7 @@ window.CDH_TARIFS = {
       mensuel: 7.9,
       populaire: true,
       accroche: "Votre console incluse : vous modifiez le livret vous-même, quand vous voulez.",
-      inclus: ["Livret en ligne en continu, QR code permanent tant que le forfait est actif", "Console : modifications et publication en direct", "Réponses immédiates aux questions de vos voyageurs, à partir de votre livret", "Message du moment (travaux, événement…)", "Retour à une version précédente en un clic", "Statistiques de consultation sur 30 jours", "Modification faite par nous : 15 € l'unité"]
+      inclus: ["Livret en ligne en continu, QR code permanent tant que le forfait est actif", "Console : modifications et publication en direct", "Réponses immédiates aux questions de vos voyageurs, à partir de votre livret", "Message du moment (travaux, événement…)", "Retour à une version précédente en un clic", "Statistiques de consultation sur 30 jours", "Modification faite par nous : 15 € l'unité", "En option : livret ménage et linge pour votre équipe, 3 € par mois et par logement"]
     },
     serenite: {
       nom: "Sérénité",
@@ -112,7 +112,8 @@ window.CDH_TARIFS = {
 
   // Options
   options: {
-    langue: { label: "Langue supplémentaire (Confort)", prix: 29, par: "livret" }
+    langue: { label: "Langue supplémentaire (Confort)", prix: 29, par: "livret" },
+    menage: { label: "Option ménage et linge (livret pour l'équipe de ménage)", mensuel: 3, par: "logement" }
   },
   // Supports physiques. « court » = [singulier, pluriel] pour les phrases du devis.
   supports: {
