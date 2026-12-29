@@ -53,7 +53,7 @@
   /* ---------- textes de l'interface ---------- */
   var TXT = {
     fr: {
-      ia: { envoyer: "Envoyer la question", attente: "Je cherche dans le livret…", voir: "Voir dans le livret", contacter: "Contacter l'hôte", rien: "Je ne trouve pas cette information dans le livret. Le plus simple est de demander à votre hôte.", note: "Réponse automatique, à partir de ce livret" },
+      ia: { astuce: "Appuyez sur la flèche pour obtenir une réponse.", envoyer: "Envoyer la question", attente: "Je cherche dans le livret…", voir: "Voir dans le livret", contacter: "Contacter l'hôte", rien: "Je ne trouve pas cette information dans le livret. Le plus simple est de demander à votre hôte.", note: "Réponse automatique, à partir de ce livret" },
       nav: { accueil: "Accueil", logement: "Logement", alentours: "Alentours" }, equip: "Équipements", bonnesAdresses: "Bonnes adresses", contacterHote: "Contacter l'hôte", question: "Une question ? Chauffage, parking…", questionLabel: "Posez votre question ou cherchez dans le livret", menu: "Menu du livret",
       lieu: { location: "Le logement", maison: "La maison", hotel: "L'hôtel" },
       toc: { arrivee: "Arrivée", services: "Services", adresses: "Adresses", carte: "Carte", activites: "À faire", depart: "Départ", urgences: "Urgences" },
@@ -92,7 +92,7 @@
       locale: "fr-FR"
     },
     en: {
-      ia: { envoyer: "Send the question", attente: "Looking in the welcome book…", voir: "See in the welcome book", contacter: "Contact your host", rien: "I can't find this in the welcome book. The easiest is to ask your host.", note: "Automatic answer, based on this welcome book" },
+      ia: { astuce: "Tap the arrow to get an answer.", envoyer: "Send the question", attente: "Looking in the welcome book…", voir: "See in the welcome book", contacter: "Contact your host", rien: "I can't find this in the welcome book. The easiest is to ask your host.", note: "Automatic answer, based on this welcome book" },
       nav: { accueil: "Home", logement: "The stay", alentours: "Nearby" }, equip: "Equipment", bonnesAdresses: "Good places", contacterHote: "Contact your host", question: "A question? Heating, parking…", questionLabel: "Ask a question or search the welcome book", menu: "Welcome book menu",
       lieu: { location: "The place", maison: "The house", hotel: "The hotel" },
       toc: { arrivee: "Arrival", services: "Extras", adresses: "Addresses", carte: "Map", activites: "Things to do", depart: "Check-out", urgences: "Emergency" },
@@ -131,7 +131,7 @@
       locale: "en-GB"
     },
     de: {
-      ia: { envoyer: "Frage senden", attente: "Ich suche im Willkommensbuch…", voir: "Im Willkommensbuch ansehen", contacter: "Gastgeber kontaktieren", rien: "Diese Information steht nicht im Willkommensbuch. Fragen Sie am besten Ihren Gastgeber.", note: "Automatische Antwort, auf Grundlage dieses Willkommensbuchs" },
+      ia: { astuce: "Tippen Sie auf den Pfeil, um eine Antwort zu erhalten.", envoyer: "Frage senden", attente: "Ich suche im Willkommensbuch…", voir: "Im Willkommensbuch ansehen", contacter: "Gastgeber kontaktieren", rien: "Diese Information steht nicht im Willkommensbuch. Fragen Sie am besten Ihren Gastgeber.", note: "Automatische Antwort, auf Grundlage dieses Willkommensbuchs" },
       nav: { accueil: "Start", logement: "Unterkunft", alentours: "Umgebung" }, equip: "Ausstattung", bonnesAdresses: "Gute Adressen", contacterHote: "Gastgeber kontaktieren", question: "Eine Frage? Heizung, Parken…", questionLabel: "Stellen Sie eine Frage oder suchen Sie im Willkommensbuch", menu: "Menü",
       lieu: { location: "Die Unterkunft", maison: "Das Haus", hotel: "Das Hotel" },
       toc: { arrivee: "Anreise", services: "Extras", adresses: "Adressen", carte: "Karte", activites: "Ausflüge", depart: "Abreise", urgences: "Notfall" },
@@ -169,7 +169,7 @@
       locale: "de-DE"
     },
     it: {
-      ia: { envoyer: "Invia la domanda", attente: "Cerco nella guida…", voir: "Vedi nella guida", contacter: "Contatta l'host", rien: "Non trovo questa informazione nella guida. La cosa più semplice è chiedere al vostro host.", note: "Risposta automatica, basata su questa guida" },
+      ia: { astuce: "Toccate la freccia per ricevere una risposta.", envoyer: "Invia la domanda", attente: "Cerco nella guida…", voir: "Vedi nella guida", contacter: "Contatta l'host", rien: "Non trovo questa informazione nella guida. La cosa più semplice è chiedere al vostro host.", note: "Risposta automatica, basata su questa guida" },
       nav: { accueil: "Home", logement: "Alloggio", alentours: "Dintorni" }, equip: "Dotazioni", bonnesAdresses: "Buoni indirizzi", contacterHote: "Contatta l'host", question: "Una domanda? Parcheggio, Wi-Fi…", questionLabel: "Fate una domanda o cercate nella guida", menu: "Menu della guida",
       lieu: { location: "L'alloggio", maison: "La casa", hotel: "L'hotel" },
       toc: { arrivee: "Arrivo", services: "Extra", adresses: "Indirizzi", carte: "Mappa", activites: "Da fare", depart: "Partenza", urgences: "Emergenze" },
@@ -207,7 +207,7 @@
       locale: "it-IT"
     },
     es: {
-      ia: { envoyer: "Enviar la pregunta", attente: "Buscando en la guía…", voir: "Ver en la guía", contacter: "Contactar al anfitrión", rien: "No encuentro esta información en la guía. Lo más sencillo es preguntar a su anfitrión.", note: "Respuesta automática, basada en esta guía" },
+      ia: { astuce: "Pulse la flecha para obtener una respuesta.", envoyer: "Enviar la pregunta", attente: "Buscando en la guía…", voir: "Ver en la guía", contacter: "Contactar al anfitrión", rien: "No encuentro esta información en la guía. Lo más sencillo es preguntar a su anfitrión.", note: "Respuesta automática, basada en esta guía" },
       nav: { accueil: "Inicio", logement: "Alojamiento", alentours: "Alrededores" }, equip: "Equipamiento", bonnesAdresses: "Buenas direcciones", contacterHote: "Contactar al anfitrión", question: "¿Una pregunta? Parking, Wi-Fi…", questionLabel: "Haga una pregunta o busque en la guía", menu: "Menú de la guía",
       lieu: { location: "El alojamiento", maison: "La casa", hotel: "El hotel" },
       toc: { arrivee: "Llegada", services: "Extras", adresses: "Direcciones", carte: "Mapa", activites: "Qué hacer", depart: "Salida", urgences: "Urgencias" },
@@ -245,7 +245,7 @@
       locale: "es-ES"
     },
     nl: {
-      ia: { envoyer: "Vraag versturen", attente: "Ik zoek in het welkomstboek…", voir: "Bekijk in het welkomstboek", contacter: "Contact met de gastheer", rien: "Ik vind deze informatie niet in het welkomstboek. Vraag het gerust aan uw gastheer.", note: "Automatisch antwoord, op basis van dit welkomstboek" },
+      ia: { astuce: "Tik op de pijl om een antwoord te krijgen.", envoyer: "Vraag versturen", attente: "Ik zoek in het welkomstboek…", voir: "Bekijk in het welkomstboek", contacter: "Contact met de gastheer", rien: "Ik vind deze informatie niet in het welkomstboek. Vraag het gerust aan uw gastheer.", note: "Automatisch antwoord, op basis van dit welkomstboek" },
       nav: { accueil: "Start", logement: "Verblijf", alentours: "Omgeving" }, equip: "Voorzieningen", bonnesAdresses: "Goede adressen", contacterHote: "Contact met de gastheer", question: "Een vraag? Parkeren, wifi…", questionLabel: "Stel een vraag of zoek in het welkomstboek", menu: "Menu",
       lieu: { location: "De accommodatie", maison: "Het huis", hotel: "Het hotel" },
       toc: { arrivee: "Aankomst", services: "Extra's", adresses: "Adressen", carte: "Kaart", activites: "Te doen", depart: "Vertrek", urgences: "Noodgevallen" },
@@ -1237,6 +1237,7 @@
 
   /* Assistant : la question part au serveur (fonction cdh-question) qui répond
      uniquement avec ce livret. Sans réponse possible, la recherche classique reste. */
+  var IA_OK = true;
   function askSetup(d, t, lang) {
     var form = document.getElementById("ask-form"), q = document.getElementById("q"), card = document.getElementById("ia-card");
     if (!form || !card) return;
@@ -1248,7 +1249,7 @@
       ev.preventDefault();
       var text = q.value.trim();
       if (text.length < 2 || busy) return;
-      if (!base || APERCU || !d.id || !window.fetch) { applyFilters(t); return; }
+      if (!base || APERCU || !d.id || !window.fetch) { IA_OK = false; applyFilters(t); return; }
       q.blur(); busy = true;
       show('<p class="ia-wait"><span class="ia-dots" aria-hidden="true"><i></i><i></i><i></i></span>' + esc(t.ia.attente) + "</p>");
       var ctl = window.AbortController ? new AbortController() : null, timer = setTimeout(function () { if (ctl) ctl.abort(); }, 20000);
@@ -1258,7 +1259,7 @@
         body: JSON.stringify({ id: d.id, question: text, langue: lang })
       }).then(function (r) { return r.json(); }).then(function (res) {
         clearTimeout(timer); busy = false;
-        if (!res || res.indisponible || res.erreur) { card.hidden = true; applyFilters(t); return; }
+        if (!res || res.indisponible || res.erreur) { IA_OK = false; card.hidden = true; applyFilters(t); return; }
         var rep = res.trouve && res.reponse ? res.reponse : t.ia.rien;
         var to = res.rubrique && NAV[res.rubrique] && document.getElementById("s-" + NAV[res.rubrique]) ? NAV[res.rubrique] : "";
         var hasContact = !!document.getElementById("hp-contact");
@@ -1270,7 +1271,7 @@
           "</div><p class=\"ia-note\">" + esc(t.ia.note) + "</p>");
         card.querySelectorAll("[data-ia-panel]").forEach(function (b) { b.addEventListener("click", function () { var tb = app.querySelector('[data-panel="' + b.dataset.iaPanel + '"]'); if (tb && tb.getAttribute("aria-expanded") !== "true") tb.click(); var pn = document.getElementById(b.dataset.iaPanel); if (pn) goTo(pn, "center", smooth()); }); });
         card.querySelectorAll("[data-ia-jump]").forEach(function (a) { a.addEventListener("click", function (ev2) { ev2.preventDefault(); q.value = ""; applyFilters(t); var el = document.getElementById("s-" + a.dataset.iaJump); if (el) goTo(el, "start", smooth()); }); });
-      }).catch(function () { clearTimeout(timer); busy = false; card.hidden = true; applyFilters(t); });
+      }).catch(function () { clearTimeout(timer); busy = false; IA_OK = false; card.hidden = true; applyFilters(t); });
     });
   }
 
@@ -1301,7 +1302,7 @@
     });
     var info = document.getElementById("q-info");
     info.hidden = !term;
-    info.textContent = total ? t.resultats(total, q.value.trim()) : t.aucun;
+    info.textContent = total ? t.resultats(total, q.value.trim()) : (IA_OK ? t.ia.astuce : t.aucun);
   }
 
   /* ---------- démarrage ---------- */
